@@ -25100,7 +25100,7 @@ var crit = (criterion) => ({
 var RULE_SCORING = {
   "accuracy/*": doc("accuracy"),
   "accuracy/ui-label-missing": {
-    unscored: "A tip (plan e.3: info): labels are matched loosely against the code's text, so its claims are shown, never scored."
+    unscored: "A tip (info): labels are matched loosely against the code's text, so its claims are shown, never scored."
   },
   "fm/parse-error": doc("metadata"),
   "fm/yaml-alias": doc("metadata"),
