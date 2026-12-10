@@ -25123,10 +25123,10 @@ var RULE_SCORING = {
   "freshness/*": doc("freshness"),
   "covers/too-broad": doc("freshness"),
   "release/missing-for-deploy": {
-    unscored: "PR only (plan e.3, #767): it judges a change's files, not the repository, so a sync never reports it."
+    unscored: "Pull requests only: it judges a change's files, not the repository, so a sync never reports it."
   },
   "docs/code-changed-without-doc": {
-    unscored: "PR only (plan e.4a): it judges a pull request's diff, not the repository, so a sync never reports it."
+    unscored: "Pull requests only: it judges a pull request's diff, not the repository, so a sync never reports it."
   },
   "fm/title-h1-mismatch": doc("structure"),
   "structure/multiple-h1": doc("structure"),
