@@ -6,7 +6,7 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
+var __require = ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
   get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
 }) : x)(function(x) {
   if (typeof require !== "undefined") return require.apply(this, arguments);
@@ -32,25 +32,20 @@ var __copyProps = (to, from, except, desc) => {
   return to;
 };
 var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
 
-// node_modules/yaml/dist/nodes/identity.js
 var require_identity = __commonJS({
   "node_modules/yaml/dist/nodes/identity.js"(exports) {
     "use strict";
-    var ALIAS = /* @__PURE__ */ Symbol.for("yaml.alias");
-    var DOC = /* @__PURE__ */ Symbol.for("yaml.document");
-    var MAP = /* @__PURE__ */ Symbol.for("yaml.map");
-    var PAIR = /* @__PURE__ */ Symbol.for("yaml.pair");
-    var SCALAR = /* @__PURE__ */ Symbol.for("yaml.scalar");
-    var SEQ = /* @__PURE__ */ Symbol.for("yaml.seq");
-    var NODE_TYPE = /* @__PURE__ */ Symbol.for("yaml.node.type");
+    var ALIAS = Symbol.for("yaml.alias");
+    var DOC = Symbol.for("yaml.document");
+    var MAP = Symbol.for("yaml.map");
+    var PAIR = Symbol.for("yaml.pair");
+    var SCALAR = Symbol.for("yaml.scalar");
+    var SEQ = Symbol.for("yaml.seq");
+    var NODE_TYPE = Symbol.for("yaml.node.type");
     var isAlias = (node2) => !!node2 && typeof node2 === "object" && node2[NODE_TYPE] === ALIAS;
     var isDocument = (node2) => !!node2 && typeof node2 === "object" && node2[NODE_TYPE] === DOC;
     var isMap3 = (node2) => !!node2 && typeof node2 === "object" && node2[NODE_TYPE] === MAP;
@@ -97,14 +92,13 @@ var require_identity = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/visit.js
 var require_visit = __commonJS({
   "node_modules/yaml/dist/visit.js"(exports) {
     "use strict";
     var identity = require_identity();
-    var BREAK = /* @__PURE__ */ Symbol("break visit");
-    var SKIP2 = /* @__PURE__ */ Symbol("skip children");
-    var REMOVE = /* @__PURE__ */ Symbol("remove node");
+    var BREAK = Symbol("break visit");
+    var SKIP2 = Symbol("skip children");
+    var REMOVE = Symbol("remove node");
     function visit2(node2, visitor) {
       const visitor_ = initVisitor(visitor);
       if (identity.isDocument(node2)) {
@@ -255,7 +249,6 @@ var require_visit = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/directives.js
 var require_directives = __commonJS({
   "node_modules/yaml/dist/doc/directives.js"(exports) {
     "use strict";
@@ -282,10 +275,6 @@ var require_directives = __commonJS({
         copy.docStart = this.docStart;
         return copy;
       }
-      /**
-       * During parsing, get a Directives instance for the current document and
-       * update the stream state according to the current version's spec.
-       */
       atDocument() {
         const res = new _Directives(this.yaml, this.tags);
         switch (this.yaml.version) {
@@ -303,10 +292,6 @@ var require_directives = __commonJS({
         }
         return res;
       }
-      /**
-       * @param onError - May be called even if the action was successful
-       * @returns `true` on success
-       */
       add(line, onError) {
         if (this.atNextDocument) {
           this.yaml = { explicit: _Directives.defaultYaml.explicit, version: "1.1" };
@@ -347,12 +332,6 @@ var require_directives = __commonJS({
             return false;
         }
       }
-      /**
-       * Resolves a tag, matching handles to those defined in %TAG directives.
-       *
-       * @returns Resolved tag, which may also be the non-specific tag `'!'` or a
-       *   `'!local'` tag, or `null` if unresolvable.
-       */
       tagName(source, onError) {
         if (source === "!")
           return "!";
@@ -387,10 +366,6 @@ var require_directives = __commonJS({
         onError(`Could not resolve tag: ${source}`);
         return null;
       }
-      /**
-       * Given a fully resolved tag, returns its printable string form,
-       * taking into account current tag prefixes and defaults.
-       */
       tagString(tag) {
         for (const [handle2, prefix] of Object.entries(this.tags)) {
           if (tag.startsWith(prefix))
@@ -426,7 +401,6 @@ var require_directives = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/anchors.js
 var require_anchors = __commonJS({
   "node_modules/yaml/dist/doc/anchors.js"(exports) {
     "use strict";
@@ -441,7 +415,7 @@ var require_anchors = __commonJS({
       return true;
     }
     function anchorNames(root3) {
-      const anchors = /* @__PURE__ */ new Set();
+      const anchors = new Set();
       visit2.visit(root3, {
         Value(_key, node2) {
           if (node2.anchor)
@@ -459,7 +433,7 @@ var require_anchors = __commonJS({
     }
     function createNodeAnchors(doc2, prefix) {
       const aliasObjects = [];
-      const sourceObjects = /* @__PURE__ */ new Map();
+      const sourceObjects = new Map();
       let prevAnchors = null;
       return {
         onAnchor: (source) => {
@@ -469,11 +443,6 @@ var require_anchors = __commonJS({
           prevAnchors.add(anchor);
           return anchor;
         },
-        /**
-         * With circular references, the source node is only resolved after all
-         * of its child nodes are. This is why anchors are set only after all of
-         * the nodes have been created.
-         */
         setAnchors: () => {
           for (const source of aliasObjects) {
             const ref = sourceObjects.get(source);
@@ -496,7 +465,6 @@ var require_anchors = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/applyReviver.js
 var require_applyReviver = __commonJS({
   "node_modules/yaml/dist/doc/applyReviver.js"(exports) {
     "use strict";
@@ -546,7 +514,6 @@ var require_applyReviver = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/toJS.js
 var require_toJS = __commonJS({
   "node_modules/yaml/dist/nodes/toJS.js"(exports) {
     "use strict";
@@ -576,7 +543,6 @@ var require_toJS = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Node.js
 var require_Node = __commonJS({
   "node_modules/yaml/dist/nodes/Node.js"(exports) {
     "use strict";
@@ -587,19 +553,17 @@ var require_Node = __commonJS({
       constructor(type) {
         Object.defineProperty(this, identity.NODE_TYPE, { value: type });
       }
-      /** Create a copy of this node.  */
       clone() {
         const copy = Object.create(Object.getPrototypeOf(this), Object.getOwnPropertyDescriptors(this));
         if (this.range)
           copy.range = this.range.slice();
         return copy;
       }
-      /** A plain JavaScript representation of this node. */
       toJS(doc2, { mapAsMap, maxAliasCount, onAnchor, reviver } = {}) {
         if (!identity.isDocument(doc2))
           throw new TypeError("A document argument is required");
         const ctx = {
-          anchors: /* @__PURE__ */ new Map(),
+          anchors: new Map(),
           doc: doc2,
           keep: true,
           mapAsMap: mapAsMap === true,
@@ -617,7 +581,6 @@ var require_Node = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Alias.js
 var require_Alias = __commonJS({
   "node_modules/yaml/dist/nodes/Alias.js"(exports) {
     "use strict";
@@ -636,10 +599,6 @@ var require_Alias = __commonJS({
           }
         });
       }
-      /**
-       * Resolve the value of this alias within `doc`, finding the last
-       * instance of the `source` anchor before this node.
-       */
       resolve(doc2, ctx) {
         if (ctx?.maxAliasCount === 0)
           throw new ReferenceError("Alias resolution is disabled");
@@ -735,7 +694,6 @@ var require_Alias = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Scalar.js
 var require_Scalar = __commonJS({
   "node_modules/yaml/dist/nodes/Scalar.js"(exports) {
     "use strict";
@@ -765,7 +723,6 @@ var require_Scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/createNode.js
 var require_createNode = __commonJS({
   "node_modules/yaml/dist/doc/createNode.js"(exports) {
     "use strict";
@@ -840,7 +797,6 @@ var require_createNode = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Collection.js
 var require_Collection = __commonJS({
   "node_modules/yaml/dist/nodes/Collection.js"(exports) {
     "use strict";
@@ -856,7 +812,7 @@ var require_Collection = __commonJS({
           a[k] = v;
           v = a;
         } else {
-          v = /* @__PURE__ */ new Map([[k, v]]);
+          v = new Map([[k, v]]);
         }
       }
       return createNode.createNode(v, void 0, {
@@ -866,7 +822,7 @@ var require_Collection = __commonJS({
           throw new Error("This should not happen, please report a bug.");
         },
         schema,
-        sourceObjects: /* @__PURE__ */ new Map()
+        sourceObjects: new Map()
       });
     }
     var isEmptyPath = (path2) => path2 == null || typeof path2 === "object" && !!path2[Symbol.iterator]().next().done;
@@ -880,11 +836,6 @@ var require_Collection = __commonJS({
           writable: true
         });
       }
-      /**
-       * Create a copy of this collection.
-       *
-       * @param schema - If defined, overwrites the original's schema
-       */
       clone(schema) {
         const copy = Object.create(Object.getPrototypeOf(this), Object.getOwnPropertyDescriptors(this));
         if (schema)
@@ -894,11 +845,6 @@ var require_Collection = __commonJS({
           copy.range = this.range.slice();
         return copy;
       }
-      /**
-       * Adds a value to the collection. For `!!map` and `!!omap` the value must
-       * be a Pair instance or a `{ key, value }` object, which may not have a key
-       * that already exists in the map.
-       */
       addIn(path2, value) {
         if (isEmptyPath(path2))
           this.add(value);
@@ -913,10 +859,6 @@ var require_Collection = __commonJS({
             throw new Error(`Expected YAML collection at ${key}. Remaining path: ${rest2}`);
         }
       }
-      /**
-       * Removes a value from the collection.
-       * @returns `true` if the item was found and removed.
-       */
       deleteIn(path2) {
         const [key, ...rest2] = path2;
         if (rest2.length === 0)
@@ -927,11 +869,6 @@ var require_Collection = __commonJS({
         else
           throw new Error(`Expected YAML collection at ${key}. Remaining path: ${rest2}`);
       }
-      /**
-       * Returns item at `key`, or `undefined` if not found. By default unwraps
-       * scalar values from their surrounding node; to disable set `keepScalar` to
-       * `true` (collections are always returned intact).
-       */
       getIn(path2, keepScalar) {
         const [key, ...rest2] = path2;
         const node2 = this.get(key, true);
@@ -948,9 +885,6 @@ var require_Collection = __commonJS({
           return n == null || allowScalar && identity.isScalar(n) && n.value == null && !n.commentBefore && !n.comment && !n.tag;
         });
       }
-      /**
-       * Checks if the collection includes a value with the key `key`.
-       */
       hasIn(path2) {
         const [key, ...rest2] = path2;
         if (rest2.length === 0)
@@ -958,10 +892,6 @@ var require_Collection = __commonJS({
         const node2 = this.get(key, true);
         return identity.isCollection(node2) ? node2.hasIn(rest2) : false;
       }
-      /**
-       * Sets a value in this collection. For `!!set`, `value` needs to be a
-       * boolean to add/remove the item from the set.
-       */
       setIn(path2, value) {
         const [key, ...rest2] = path2;
         if (rest2.length === 0) {
@@ -983,7 +913,6 @@ var require_Collection = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyComment.js
 var require_stringifyComment = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyComment.js"(exports) {
     "use strict";
@@ -1000,7 +929,6 @@ var require_stringifyComment = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/foldFlowLines.js
 var require_foldFlowLines = __commonJS({
   "node_modules/yaml/dist/stringify/foldFlowLines.js"(exports) {
     "use strict";
@@ -1136,7 +1064,6 @@ ${indent2}${text6.slice(fold + 1, end2)}`;
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyString.js
 var require_stringifyString = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyString.js"(exports) {
     "use strict";
@@ -1419,7 +1346,6 @@ ${indent2}`);
   }
 });
 
-// node_modules/yaml/dist/stringify/stringify.js
 var require_stringify = __commonJS({
   "node_modules/yaml/dist/stringify/stringify.js"(exports) {
     "use strict";
@@ -1460,7 +1386,7 @@ var require_stringify = __commonJS({
           inFlow = null;
       }
       return {
-        anchors: /* @__PURE__ */ new Set(),
+        anchors: new Set(),
         doc: doc2,
         flowCollectionPadding: opt.flowCollectionPadding ? " " : "",
         indent: "",
@@ -1522,7 +1448,7 @@ var require_stringify = __commonJS({
           if (ctx.resolvedAliases)
             ctx.resolvedAliases.add(item);
           else
-            ctx.resolvedAliases = /* @__PURE__ */ new Set([item]);
+            ctx.resolvedAliases = new Set([item]);
           item = item.resolve(ctx.doc);
         }
       }
@@ -1543,7 +1469,6 @@ ${ctx.indent}${str}`;
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyPair.js
 var require_stringifyPair = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyPair.js"(exports) {
     "use strict";
@@ -1676,7 +1601,6 @@ ${ctx.indent}`;
   }
 });
 
-// node_modules/yaml/dist/log.js
 var require_log = __commonJS({
   "node_modules/yaml/dist/log.js"(exports) {
     "use strict";
@@ -1698,7 +1622,6 @@ var require_log = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/merge.js
 var require_merge = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports) {
     "use strict";
@@ -1758,7 +1681,6 @@ var require_merge = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/addPairToJSMap.js
 var require_addPairToJSMap = __commonJS({
   "node_modules/yaml/dist/nodes/addPairToJSMap.js"(exports) {
     "use strict";
@@ -1801,7 +1723,7 @@ var require_addPairToJSMap = __commonJS({
         return String(jsKey);
       if (identity.isNode(key) && ctx?.doc) {
         const strCtx = stringify.createStringifyContext(ctx.doc, {});
-        strCtx.anchors = /* @__PURE__ */ new Set();
+        strCtx.anchors = new Set();
         for (const node2 of ctx.anchors.keys())
           strCtx.anchors.add(node2.anchor);
         strCtx.inFlow = true;
@@ -1822,7 +1744,6 @@ var require_addPairToJSMap = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Pair.js
 var require_Pair = __commonJS({
   "node_modules/yaml/dist/nodes/Pair.js"(exports) {
     "use strict";
@@ -1850,7 +1771,7 @@ var require_Pair = __commonJS({
         return new _Pair(key, value);
       }
       toJSON(_, ctx) {
-        const pair2 = ctx?.mapAsMap ? /* @__PURE__ */ new Map() : {};
+        const pair2 = ctx?.mapAsMap ? new Map() : {};
         return addPairToJSMap.addPairToJSMap(ctx, pair2, this);
       }
       toString(ctx, onComment, onChompKeep) {
@@ -1862,7 +1783,6 @@ var require_Pair = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyCollection.js
 var require_stringifyCollection = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyCollection.js"(exports) {
     "use strict";
@@ -2013,7 +1933,6 @@ ${indent2}${end}`;
   }
 });
 
-// node_modules/yaml/dist/nodes/YAMLMap.js
 var require_YAMLMap = __commonJS({
   "node_modules/yaml/dist/nodes/YAMLMap.js"(exports) {
     "use strict";
@@ -2043,10 +1962,6 @@ var require_YAMLMap = __commonJS({
         super(identity.MAP, schema);
         this.items = [];
       }
-      /**
-       * A generic collection parsing method that can be extended
-       * to other node classes that inherit from YAMLMap
-       */
       static from(schema, obj3, ctx) {
         const { keepUndefined, replacer } = ctx;
         const map3 = new this(schema);
@@ -2070,12 +1985,6 @@ var require_YAMLMap = __commonJS({
         }
         return map3;
       }
-      /**
-       * Adds a value to the collection.
-       *
-       * @param overwrite - If not set `true`, using a key that is already in the
-       *   collection will throw. Otherwise, overwrites the previous value.
-       */
       add(pair2, overwrite) {
         let _pair;
         if (identity.isPair(pair2))
@@ -2121,13 +2030,8 @@ var require_YAMLMap = __commonJS({
       set(key, value) {
         this.add(new Pair.Pair(key, value), true);
       }
-      /**
-       * @param ctx - Conversion context, originally set in Document#toJS()
-       * @param {Class} Type - If set, forces the returned collection type
-       * @returns Instance of Type, Map, or Object
-       */
       toJSON(_, ctx, Type) {
-        const map3 = Type ? new Type() : ctx?.mapAsMap ? /* @__PURE__ */ new Map() : {};
+        const map3 = Type ? new Type() : ctx?.mapAsMap ? new Map() : {};
         if (ctx?.onCreate)
           ctx.onCreate(map3);
         for (const item of this.items)
@@ -2157,7 +2061,6 @@ var require_YAMLMap = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/map.js
 var require_map = __commonJS({
   "node_modules/yaml/dist/schema/common/map.js"(exports) {
     "use strict";
@@ -2179,7 +2082,6 @@ var require_map = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/YAMLSeq.js
 var require_YAMLSeq = __commonJS({
   "node_modules/yaml/dist/nodes/YAMLSeq.js"(exports) {
     "use strict";
@@ -2200,14 +2102,6 @@ var require_YAMLSeq = __commonJS({
       add(value) {
         this.items.push(value);
       }
-      /**
-       * Removes a value from the collection.
-       *
-       * `key` must contain a representation of an integer for this to succeed.
-       * It may be wrapped in a `Scalar`.
-       *
-       * @returns `true` if the item was found and removed.
-       */
       delete(key) {
         const idx = asItemIndex(key);
         if (typeof idx !== "number")
@@ -2222,23 +2116,10 @@ var require_YAMLSeq = __commonJS({
         const it = this.items[idx];
         return !keepScalar && identity.isScalar(it) ? it.value : it;
       }
-      /**
-       * Checks if the collection includes a value with the key `key`.
-       *
-       * `key` must contain a representation of an integer for this to succeed.
-       * It may be wrapped in a `Scalar`.
-       */
       has(key) {
         const idx = asItemIndex(key);
         return typeof idx === "number" && idx < this.items.length;
       }
-      /**
-       * Sets a value in this collection. For `!!set`, `value` needs to be a
-       * boolean to add/remove the item from the set.
-       *
-       * If `key` does not contain a representation of an integer, this will throw.
-       * It may be wrapped in a `Scalar`.
-       */
       set(key, value) {
         const idx = asItemIndex(key);
         if (typeof idx !== "number")
@@ -2295,7 +2176,6 @@ var require_YAMLSeq = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/seq.js
 var require_seq = __commonJS({
   "node_modules/yaml/dist/schema/common/seq.js"(exports) {
     "use strict";
@@ -2317,7 +2197,6 @@ var require_seq = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/string.js
 var require_string = __commonJS({
   "node_modules/yaml/dist/schema/common/string.js"(exports) {
     "use strict";
@@ -2336,7 +2215,6 @@ var require_string = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/null.js
 var require_null = __commonJS({
   "node_modules/yaml/dist/schema/common/null.js"(exports) {
     "use strict";
@@ -2354,7 +2232,6 @@ var require_null = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/bool.js
 var require_bool = __commonJS({
   "node_modules/yaml/dist/schema/core/bool.js"(exports) {
     "use strict";
@@ -2378,7 +2255,6 @@ var require_bool = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyNumber.js
 var require_stringifyNumber = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyNumber.js"(exports) {
     "use strict";
@@ -2405,7 +2281,6 @@ var require_stringifyNumber = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/float.js
 var require_float = __commonJS({
   "node_modules/yaml/dist/schema/core/float.js"(exports) {
     "use strict";
@@ -2451,7 +2326,6 @@ var require_float = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/int.js
 var require_int = __commonJS({
   "node_modules/yaml/dist/schema/core/int.js"(exports) {
     "use strict";
@@ -2496,7 +2370,6 @@ var require_int = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/schema.js
 var require_schema = __commonJS({
   "node_modules/yaml/dist/schema/core/schema.js"(exports) {
     "use strict";
@@ -2524,7 +2397,6 @@ var require_schema = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/json/schema.js
 var require_schema2 = __commonJS({
   "node_modules/yaml/dist/schema/json/schema.js"(exports) {
     "use strict";
@@ -2591,7 +2463,6 @@ var require_schema2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/binary.js
 var require_binary = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/binary.js"(exports) {
     "use strict";
@@ -2600,17 +2471,8 @@ var require_binary = __commonJS({
     var stringifyString = require_stringifyString();
     var binary = {
       identify: (value) => value instanceof Uint8Array,
-      // Buffer inherits from Uint8Array
       default: false,
       tag: "tag:yaml.org,2002:binary",
-      /**
-       * Returns a Buffer in node and an Uint8Array in browsers
-       *
-       * To use the resulting buffer as an image, you'll want to do something like:
-       *
-       *   const blob = new Blob([buffer], { type: 'image/jpeg' })
-       *   document.querySelector('#photo').src = URL.createObjectURL(blob)
-       */
       resolve(src, onError) {
         if (typeof node_buffer.Buffer === "function") {
           return node_buffer.Buffer.from(src, "base64");
@@ -2657,7 +2519,6 @@ var require_binary = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/pairs.js
 var require_pairs = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports) {
     "use strict";
@@ -2735,7 +2596,6 @@ ${cn.comment}` : item.comment;
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/omap.js
 var require_omap = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/omap.js"(exports) {
     "use strict";
@@ -2754,14 +2614,10 @@ var require_omap = __commonJS({
         this.set = YAMLMap2.YAMLMap.prototype.set.bind(this);
         this.tag = _YAMLOMap.tag;
       }
-      /**
-       * If `ctx` is given, the return type is actually `Map<unknown, unknown>`,
-       * but TypeScript won't allow widening the signature of a child method.
-       */
       toJSON(_, ctx) {
         if (!ctx)
           return super.toJSON(_);
-        const map3 = /* @__PURE__ */ new Map();
+        const map3 = new Map();
         if (ctx?.onCreate)
           ctx.onCreate(map3);
         for (const pair2 of this.items) {
@@ -2813,7 +2669,6 @@ var require_omap = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/bool.js
 var require_bool2 = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/bool.js"(exports) {
     "use strict";
@@ -2845,7 +2700,6 @@ var require_bool2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/float.js
 var require_float2 = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/float.js"(exports) {
     "use strict";
@@ -2894,7 +2748,6 @@ var require_float2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/int.js
 var require_int2 = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/int.js"(exports) {
     "use strict";
@@ -2973,7 +2826,6 @@ var require_int2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/set.js
 var require_set = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/set.js"(exports) {
     "use strict";
@@ -2997,10 +2849,6 @@ var require_set = __commonJS({
         if (!prev)
           this.items.push(pair2);
       }
-      /**
-       * If `keepPair` is `true`, returns the Pair matching `key`.
-       * Otherwise, returns the value of that Pair's key.
-       */
       get(key, keepPair) {
         const pair2 = YAMLMap2.findPair(this.items, key);
         return !keepPair && identity.isPair(pair2) ? identity.isScalar(pair2.key) ? pair2.key.value : pair2.key : pair2;
@@ -3062,7 +2910,6 @@ var require_set = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/timestamp.js
 var require_timestamp = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/timestamp.js"(exports) {
     "use strict";
@@ -3122,9 +2969,6 @@ var require_timestamp = __commonJS({
       identify: (value) => value instanceof Date,
       default: true,
       tag: "tag:yaml.org,2002:timestamp",
-      // If the time zone is omitted, the timestamp is assumed to be specified in UTC. The time part
-      // may be omitted altogether, resulting in a date format. In such a case, the time part is
-      // assumed to be 00:00:00Z (start of day, UTC).
       test: RegExp("^([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})(?:(?:t|T|[ \\t]+)([0-9]{1,2}):([0-9]{1,2}):([0-9]{1,2}(\\.[0-9]+)?)(?:[ \\t]*(Z|[-+][012]?[0-9](?::[0-9]{2})?))?)?$"),
       resolve(str) {
         const match = str.match(timestamp.test);
@@ -3150,7 +2994,6 @@ var require_timestamp = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/schema.js
 var require_schema3 = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/schema.js"(exports) {
     "use strict";
@@ -3194,7 +3037,6 @@ var require_schema3 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/tags.js
 var require_tags = __commonJS({
   "node_modules/yaml/dist/schema/tags.js"(exports) {
     "use strict";
@@ -3214,7 +3056,7 @@ var require_tags = __commonJS({
     var schema$2 = require_schema3();
     var set = require_set();
     var timestamp = require_timestamp();
-    var schemas = /* @__PURE__ */ new Map([
+    var schemas = new Map([
       ["core", schema.schema],
       ["failsafe", [map3.map, seq.seq, string3.string]],
       ["json", schema$1.schema],
@@ -3288,7 +3130,6 @@ var require_tags = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/Schema.js
 var require_Schema = __commonJS({
   "node_modules/yaml/dist/schema/Schema.js"(exports) {
     "use strict";
@@ -3320,7 +3161,6 @@ var require_Schema = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyDocument.js
 var require_stringifyDocument = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyDocument.js"(exports) {
     "use strict";
@@ -3400,7 +3240,6 @@ var require_stringifyDocument = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/Document.js
 var require_Document = __commonJS({
   "node_modules/yaml/dist/doc/Document.js"(exports) {
     "use strict";
@@ -3450,11 +3289,6 @@ var require_Document = __commonJS({
         this.setSchema(version, options);
         this.contents = value === void 0 ? null : this.createNode(value, _replacer, options);
       }
-      /**
-       * Create a deep copy of this Document and its contents.
-       *
-       * Custom Node values that inherit from `Object` still refer to their original instances.
-       */
       clone() {
         const copy = Object.create(_Document.prototype, {
           [identity.NODE_TYPE]: { value: identity.DOC }
@@ -3472,29 +3306,18 @@ var require_Document = __commonJS({
           copy.range = this.range.slice();
         return copy;
       }
-      /** Adds a value to the document. */
       add(value) {
         if (assertCollection(this.contents))
           this.contents.add(value);
       }
-      /** Adds a value to the document. */
       addIn(path2, value) {
         if (assertCollection(this.contents))
           this.contents.addIn(path2, value);
       }
-      /**
-       * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
-       *
-       * If `node` already has an anchor, `name` is ignored.
-       * Otherwise, the `node.anchor` value will be set to `name`,
-       * or if an anchor with that name is already present in the document,
-       * `name` will be used as a prefix for a new unique anchor.
-       * If `name` is undefined, the generated anchor will use 'a' as a prefix.
-       */
       createAlias(node2, name) {
         if (!node2.anchor) {
           const prev = anchors.anchorNames(this);
-          node2.anchor = // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+          node2.anchor =
           !name || prev.has(name) ? anchors.findNewAnchor(name || "a", prev) : name;
         }
         return new Alias.Alias(node2.anchor);
@@ -3517,7 +3340,6 @@ var require_Document = __commonJS({
         const { aliasDuplicateObjects, anchorPrefix, flow: flow3, keepUndefined, onTagObj, tag } = options ?? {};
         const { onAnchor, setAnchors, sourceObjects } = anchors.createNodeAnchors(
           this,
-          // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
           anchorPrefix || "a"
         );
         const ctx = {
@@ -3535,26 +3357,14 @@ var require_Document = __commonJS({
         setAnchors();
         return node2;
       }
-      /**
-       * Convert a key and a value into a `Pair` using the current schema,
-       * recursively wrapping all values as `Scalar` or `Collection` nodes.
-       */
       createPair(key, value, options = {}) {
         const k = this.createNode(key, null, options);
         const v = this.createNode(value, null, options);
         return new Pair.Pair(k, v);
       }
-      /**
-       * Removes a value from the document.
-       * @returns `true` if the item was found and removed.
-       */
       delete(key) {
         return assertCollection(this.contents) ? this.contents.delete(key) : false;
       }
-      /**
-       * Removes a value from the document.
-       * @returns `true` if the item was found and removed.
-       */
       deleteIn(path2) {
         if (Collection.isEmptyPath(path2)) {
           if (this.contents == null)
@@ -3564,42 +3374,22 @@ var require_Document = __commonJS({
         }
         return assertCollection(this.contents) ? this.contents.deleteIn(path2) : false;
       }
-      /**
-       * Returns item at `key`, or `undefined` if not found. By default unwraps
-       * scalar values from their surrounding node; to disable set `keepScalar` to
-       * `true` (collections are always returned intact).
-       */
       get(key, keepScalar) {
         return identity.isCollection(this.contents) ? this.contents.get(key, keepScalar) : void 0;
       }
-      /**
-       * Returns item at `path`, or `undefined` if not found. By default unwraps
-       * scalar values from their surrounding node; to disable set `keepScalar` to
-       * `true` (collections are always returned intact).
-       */
       getIn(path2, keepScalar) {
         if (Collection.isEmptyPath(path2))
           return !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents;
         return identity.isCollection(this.contents) ? this.contents.getIn(path2, keepScalar) : void 0;
       }
-      /**
-       * Checks if the document includes a value with the key `key`.
-       */
       has(key) {
         return identity.isCollection(this.contents) ? this.contents.has(key) : false;
       }
-      /**
-       * Checks if the document includes a value at `path`.
-       */
       hasIn(path2) {
         if (Collection.isEmptyPath(path2))
           return this.contents !== void 0;
         return identity.isCollection(this.contents) ? this.contents.hasIn(path2) : false;
       }
-      /**
-       * Sets a value in this document. For `!!set`, `value` needs to be a
-       * boolean to add/remove the item from the set.
-       */
       set(key, value) {
         if (this.contents == null) {
           this.contents = Collection.collectionFromPath(this.schema, [key], value);
@@ -3607,10 +3397,6 @@ var require_Document = __commonJS({
           this.contents.set(key, value);
         }
       }
-      /**
-       * Sets a value in this document. For `!!set`, `value` needs to be a
-       * boolean to add/remove the item from the set.
-       */
       setIn(path2, value) {
         if (Collection.isEmptyPath(path2)) {
           this.contents = value;
@@ -3620,13 +3406,6 @@ var require_Document = __commonJS({
           this.contents.setIn(path2, value);
         }
       }
-      /**
-       * Change the YAML version and schema used by the document.
-       * A `null` version disables support for directives, explicit tags, anchors, and aliases.
-       * It also requires the `schema` option to be given as a `Schema` instance value.
-       *
-       * Overrides all previously set schema options.
-       */
       setSchema(version, options = {}) {
         if (typeof version === "number")
           version = String(version);
@@ -3664,10 +3443,9 @@ var require_Document = __commonJS({
         else
           throw new Error(`With a null YAML version, the { schema: Schema } option is required`);
       }
-      // json & jsonArg are only used from toJSON()
       toJS({ json, jsonArg, mapAsMap, maxAliasCount, onAnchor, reviver } = {}) {
         const ctx = {
-          anchors: /* @__PURE__ */ new Map(),
+          anchors: new Map(),
           doc: this,
           keep: !json,
           mapAsMap: mapAsMap === true,
@@ -3680,16 +3458,9 @@ var require_Document = __commonJS({
             onAnchor(res2, count);
         return typeof reviver === "function" ? applyReviver.applyReviver(reviver, { "": res }, "", res) : res;
       }
-      /**
-       * A JSON representation of the document `contents`.
-       *
-       * @param jsonArg Used by `JSON.stringify` to indicate the array index or
-       *   property name.
-       */
       toJSON(jsonArg, onAnchor) {
         return this.toJS({ json: true, jsonArg, mapAsMap: false, onAnchor });
       }
-      /** A YAML representation of the document. */
       toString(options = {}) {
         if (this.errors.length > 0)
           throw new Error("Document with errors cannot be stringified");
@@ -3709,7 +3480,6 @@ var require_Document = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/errors.js
 var require_errors = __commonJS({
   "node_modules/yaml/dist/errors.js"(exports) {
     "use strict";
@@ -3774,7 +3544,6 @@ ${pointer}
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-props.js
 var require_resolve_props = __commonJS({
   "node_modules/yaml/dist/compose/resolve-props.js"(exports) {
     "use strict";
@@ -3877,7 +3646,6 @@ var require_resolve_props = __commonJS({
               hasSpace = false;
               break;
             }
-          // else fallthrough
           default:
             onError(token, "UNEXPECTED_TOKEN", `Unexpected ${token.type} token`);
             atNewline = false;
@@ -3908,7 +3676,6 @@ var require_resolve_props = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-contains-newline.js
 var require_util_contains_newline = __commonJS({
   "node_modules/yaml/dist/compose/util-contains-newline.js"(exports) {
     "use strict";
@@ -3950,7 +3717,6 @@ var require_util_contains_newline = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-flow-indent-check.js
 var require_util_flow_indent_check = __commonJS({
   "node_modules/yaml/dist/compose/util-flow-indent-check.js"(exports) {
     "use strict";
@@ -3968,7 +3734,6 @@ var require_util_flow_indent_check = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-map-includes.js
 var require_util_map_includes = __commonJS({
   "node_modules/yaml/dist/compose/util-map-includes.js"(exports) {
     "use strict";
@@ -3984,7 +3749,6 @@ var require_util_map_includes = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-block-map.js
 var require_resolve_block_map = __commonJS({
   "node_modules/yaml/dist/compose/resolve-block-map.js"(exports) {
     "use strict";
@@ -4092,7 +3856,6 @@ var require_resolve_block_map = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-block-seq.js
 var require_resolve_block_seq = __commonJS({
   "node_modules/yaml/dist/compose/resolve-block-seq.js"(exports) {
     "use strict";
@@ -4143,7 +3906,6 @@ var require_resolve_block_seq = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-end.js
 var require_resolve_end = __commonJS({
   "node_modules/yaml/dist/compose/resolve-end.js"(exports) {
     "use strict";
@@ -4186,7 +3948,6 @@ var require_resolve_end = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-flow-collection.js
 var require_resolve_flow_collection = __commonJS({
   "node_modules/yaml/dist/compose/resolve-flow-collection.js"(exports) {
     "use strict";
@@ -4242,7 +4003,6 @@ var require_resolve_flow_collection = __commonJS({
           if (!isMap3 && ctx.options.strict && utilContainsNewline.containsNewline(key))
             onError(
               key,
-              // checked by containsNewline()
               "MULTILINE_IMPLICIT_KEY",
               "Implicit keys of flow sequence pairs need to be on a single line"
             );
@@ -4380,7 +4140,6 @@ var require_resolve_flow_collection = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-collection.js
 var require_compose_collection = __commonJS({
   "node_modules/yaml/dist/compose/compose-collection.js"(exports) {
     "use strict";
@@ -4445,7 +4204,6 @@ var require_compose_collection = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-block-scalar.js
 var require_resolve_block_scalar = __commonJS({
   "node_modules/yaml/dist/compose/resolve-block-scalar.js"(exports) {
     "use strict";
@@ -4586,7 +4344,6 @@ var require_resolve_block_scalar = __commonJS({
         switch (token.type) {
           case "space":
             hasSpace = true;
-          // fallthrough
           case "newline":
             length += token.source.length;
             break;
@@ -4602,7 +4359,6 @@ var require_resolve_block_scalar = __commonJS({
             onError(token, "UNEXPECTED_TOKEN", token.message);
             length += token.source.length;
             break;
-          /* istanbul ignore next should not happen */
           default: {
             const message = `Unexpected token in block scalar header: ${token.type}`;
             onError(token, "UNEXPECTED_TOKEN", message);
@@ -4628,7 +4384,6 @@ var require_resolve_block_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-flow-scalar.js
 var require_resolve_flow_scalar = __commonJS({
   "node_modules/yaml/dist/compose/resolve-flow-scalar.js"(exports) {
     "use strict";
@@ -4652,7 +4407,6 @@ var require_resolve_flow_scalar = __commonJS({
           _type = Scalar2.Scalar.QUOTE_DOUBLE;
           value = doubleQuotedValue(source, _onError);
           break;
-        /* istanbul ignore next should not happen */
         default:
           onError(scalar, "UNEXPECTED_TOKEN", `Expected a flow scalar value, but found: ${type}`);
           return {
@@ -4674,7 +4428,6 @@ var require_resolve_flow_scalar = __commonJS({
     function plainValue(source, onError) {
       let badChar = "";
       switch (source[0]) {
-        /* istanbul ignore next should not happen */
         case "	":
           badChar = "a tab character";
           break;
@@ -4802,31 +4555,18 @@ var require_resolve_flow_scalar = __commonJS({
     }
     var escapeCodes = {
       "0": "\0",
-      // null character
       a: "\x07",
-      // bell character
       b: "\b",
-      // backspace
       e: "\x1B",
-      // escape character
       f: "\f",
-      // form feed
       n: "\n",
-      // line feed
       r: "\r",
-      // carriage return
       t: "	",
-      // horizontal tab
       v: "\v",
-      // vertical tab
       N: "\x85",
-      // Unicode next line
       _: "\xA0",
-      // Unicode non-breaking space
       L: "\u2028",
-      // Unicode line separator
       P: "\u2029",
-      // Unicode paragraph separator
       " ": " ",
       '"': '"',
       "/": "/",
@@ -4849,7 +4589,6 @@ var require_resolve_flow_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-scalar.js
 var require_compose_scalar = __commonJS({
   "node_modules/yaml/dist/compose/compose-scalar.js"(exports) {
     "use strict";
@@ -4930,7 +4669,6 @@ var require_compose_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-empty-scalar-position.js
 var require_util_empty_scalar_position = __commonJS({
   "node_modules/yaml/dist/compose/util-empty-scalar-position.js"(exports) {
     "use strict";
@@ -4960,7 +4698,6 @@ var require_util_empty_scalar_position = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-node.js
 var require_compose_node = __commonJS({
   "node_modules/yaml/dist/compose/compose-node.js"(exports) {
     "use strict";
@@ -5066,7 +4803,6 @@ var require_compose_node = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-doc.js
 var require_compose_doc = __commonJS({
   "node_modules/yaml/dist/compose/compose-doc.js"(exports) {
     "use strict";
@@ -5109,7 +4845,6 @@ var require_compose_doc = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/composer.js
 var require_composer = __commonJS({
   "node_modules/yaml/dist/compose/composer.js"(exports) {
     "use strict";
@@ -5205,11 +4940,6 @@ ${cb}` : comment;
         this.errors = [];
         this.warnings = [];
       }
-      /**
-       * Current stream status information.
-       *
-       * Mostly useful at the end of input for an empty stream.
-       */
       streamInfo() {
         return {
           comment: parsePrelude(this.prelude).comment,
@@ -5218,18 +4948,11 @@ ${cb}` : comment;
           warnings: this.warnings
         };
       }
-      /**
-       * Compose tokens into documents.
-       *
-       * @param forceDoc - If the stream contains no document, still emit a final document including any comments and directives that would be applied to a subsequent document.
-       * @param endOffset - Should be set if `forceDoc` is also set, to set the document range end and to indicate errors correctly.
-       */
       *compose(tokens, forceDoc = false, endOffset = -1) {
         for (const token of tokens)
           yield* this.next(token);
         yield* this.end(forceDoc, endOffset);
       }
-      /** Advance the composer by one CST token. */
       *next(token) {
         if (node_process.env.LOG_STREAM)
           console.dir(token, { depth: null });
@@ -5291,12 +5014,6 @@ ${end.comment}` : end.comment;
             this.errors.push(new errors.YAMLParseError(getErrorPos(token), "UNEXPECTED_TOKEN", `Unsupported token ${token.type}`));
         }
       }
-      /**
-       * Call at end of input to yield any remaining document.
-       *
-       * @param forceDoc - If the stream contains no document, still emit a final document including any comments and directives that would be applied to a subsequent document.
-       * @param endOffset - Should be set if `forceDoc` is also set, to set the document range end and to indicate errors correctly.
-       */
       *end(forceDoc = false, endOffset = -1) {
         if (this.doc) {
           this.decorate(this.doc, true);
@@ -5317,7 +5034,6 @@ ${end.comment}` : end.comment;
   }
 });
 
-// node_modules/yaml/dist/parse/cst-scalar.js
 var require_cst_scalar = __commonJS({
   "node_modules/yaml/dist/parse/cst-scalar.js"(exports) {
     "use strict";
@@ -5502,7 +5218,6 @@ var require_cst_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/cst-stringify.js
 var require_cst_stringify = __commonJS({
   "node_modules/yaml/dist/parse/cst-stringify.js"(exports) {
     "use strict";
@@ -5563,13 +5278,12 @@ var require_cst_stringify = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/cst-visit.js
 var require_cst_visit = __commonJS({
   "node_modules/yaml/dist/parse/cst-visit.js"(exports) {
     "use strict";
-    var BREAK = /* @__PURE__ */ Symbol("break visit");
-    var SKIP2 = /* @__PURE__ */ Symbol("skip children");
-    var REMOVE = /* @__PURE__ */ Symbol("remove item");
+    var BREAK = Symbol("break visit");
+    var SKIP2 = Symbol("skip children");
+    var REMOVE = Symbol("remove item");
     function visit2(cst, visitor) {
       if ("type" in cst && cst.type === "document")
         cst = { start: cst.start, value: cst.value };
@@ -5625,7 +5339,6 @@ var require_cst_visit = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/cst.js
 var require_cst = __commonJS({
   "node_modules/yaml/dist/parse/cst.js"(exports) {
     "use strict";
@@ -5727,7 +5440,6 @@ var require_cst = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/lexer.js
 var require_lexer = __commonJS({
   "node_modules/yaml/dist/parse/lexer.js"(exports) {
     "use strict";
@@ -5763,12 +5475,6 @@ var require_lexer = __commonJS({
         this.next = null;
         this.pos = 0;
       }
-      /**
-       * Generate YAML tokens from the `source` string. If `incomplete`,
-       * a part of the last line may be left as a buffer for the next call.
-       *
-       * @returns A generator of lexical tokens
-       */
       *lex(source, incomplete = false) {
         if (source) {
           if (typeof source !== "string")
@@ -5942,7 +5648,6 @@ var require_lexer = __commonJS({
         switch (line[n]) {
           case "#":
             yield* this.pushCount(line.length - n);
-          // fallthrough
           case void 0:
             yield* this.pushNewline();
             return yield* this.parseLineStart();
@@ -6038,7 +5743,6 @@ var require_lexer = __commonJS({
               return "flow";
             }
           }
-          // fallthrough
           default:
             this.flowKey = false;
             return yield* this.parsePlainScalar();
@@ -6116,7 +5820,6 @@ var require_lexer = __commonJS({
               if (next === "\n")
                 break;
             }
-            // fallthrough
             default:
               break loop;
           }
@@ -6240,9 +5943,7 @@ var require_lexer = __commonJS({
               n += yield* this.pushSpaces(true);
               continue loop;
             case "-":
-            // this is an error
             case "?":
-            // this is an error outside flow collections
             case ":": {
               const inFlow = this.flowLevel > 0;
               const ch1 = this.charAt(1);
@@ -6316,7 +6017,6 @@ var require_lexer = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/line-counter.js
 var require_line_counter = __commonJS({
   "node_modules/yaml/dist/parse/line-counter.js"(exports) {
     "use strict";
@@ -6347,7 +6047,6 @@ var require_line_counter = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/parser.js
 var require_parser = __commonJS({
   "node_modules/yaml/dist/parse/parser.js"(exports) {
     "use strict";
@@ -6395,7 +6094,6 @@ var require_parser = __commonJS({
         }
         case "block-seq":
           return parent.items[parent.items.length - 1].start;
-        /* istanbul ignore next should not happen */
         default:
           return [];
       }
@@ -6445,10 +6143,6 @@ var require_parser = __commonJS({
       }
     }
     var Parser = class {
-      /**
-       * @param onNewLine - If defined, called separately with the start position of
-       *   each new line (in `parse()`, including the start of input).
-       */
       constructor(onNewLine) {
         this.atNewLine = true;
         this.atScalar = false;
@@ -6461,14 +6155,6 @@ var require_parser = __commonJS({
         this.lexer = new lexer.Lexer();
         this.onNewLine = onNewLine;
       }
-      /**
-       * Parse `source` as a YAML stream.
-       * If `incomplete`, a part of the last line may be left as a buffer for the next call.
-       *
-       * Errors are not thrown, but yielded as `{ type: 'error', message }` tokens.
-       *
-       * @returns A generator of tokens representing each directive, document, and other structure.
-       */
       *parse(source, incomplete = false) {
         if (this.onNewLine && this.offset === 0)
           this.onNewLine(0);
@@ -6477,9 +6163,6 @@ var require_parser = __commonJS({
         if (!incomplete)
           yield* this.end();
       }
-      /**
-       * Advance the parser by the `source` of one lexical token.
-       */
       *next(source) {
         this.source = source;
         if (node_process.env.LOG_TOKENS)
@@ -6528,7 +6211,6 @@ var require_parser = __commonJS({
           this.offset += source.length;
         }
       }
-      /** Call at end of input to push out any remaining constructions */
       *end() {
         while (this.stack.length > 0)
           yield* this.pop();
@@ -6636,7 +6318,6 @@ var require_parser = __commonJS({
                 Object.assign(it, { key: token, sep: [] });
               return;
             }
-            /* istanbul ignore next should not happen */
             default:
               yield* this.pop();
               yield* this.pop(token);
@@ -6758,7 +6439,6 @@ var require_parser = __commonJS({
             }
             yield* this.pop();
             break;
-          /* istanbul ignore next should not happen */
           default:
             yield* this.pop();
             yield* this.step();
@@ -7204,7 +6884,6 @@ var require_parser = __commonJS({
             break;
           case "newline":
             this.onKeyLine = false;
-          // fallthrough
           case "space":
           case "comment":
           default:
@@ -7221,7 +6900,6 @@ var require_parser = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/public-api.js
 var require_public_api = __commonJS({
   "node_modules/yaml/dist/public-api.js"(exports) {
     "use strict";
@@ -7318,7 +6996,6 @@ var require_public_api = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/index.js
 var require_dist = __commonJS({
   "node_modules/yaml/dist/index.js"(exports) {
     "use strict";
@@ -7370,7 +7047,6 @@ var require_dist = __commonJS({
   }
 });
 
-// node_modules/extend/index.js
 var require_extend = __commonJS({
   "node_modules/extend/index.js"(exports, module) {
     "use strict";
@@ -7461,7 +7137,6 @@ var require_extend = __commonJS({
   }
 });
 
-// scripts/ilumd-docs.mts
 var import_yaml4 = __toESM(require_dist(), 1);
 import { execFileSync, spawnSync } from "node:child_process";
 import {
@@ -7486,7 +7161,6 @@ import {
 } from "node:path";
 import { createInterface } from "node:readline/promises";
 
-// domain/docs-rules/baseline.ts
 var BASELINE_VERSION = 1;
 var BASELINE_PATH = ".ilumd-docs/baseline.json";
 function fnv1a32(text6, basis) {
@@ -7506,7 +7180,7 @@ function fingerprintOf(f, lineText2) {
   return fnv1a64(`${f.ruleId}\0${f.file}\0${text6.trim()}`);
 }
 function makeBaseline(findings2, lineText2, rulesVersion) {
-  const seen = /* @__PURE__ */ new Set();
+  const seen = new Set();
   const entries = [];
   for (const f of findings2) {
     const fingerprint = fingerprintOf(f, lineText2);
@@ -7563,7 +7237,6 @@ function readBaseline(json) {
   };
 }
 
-// domain/path-pattern.ts
 var COLON_PARAM = /^:([A-Za-z_][A-Za-z0-9_]{0,63})$/;
 function bracketParams(raw) {
   if (!raw.startsWith("/") || !raw.includes(":"))
@@ -7629,8 +7302,7 @@ function isPathPattern(raw) {
 }
 var beforeQuery = (raw) => raw.replace(/[?#][\s\S]*$/, "");
 function goPath(raw) {
-  if (typeof raw !== "string" || raw.length === 0 || raw.length > GO_PATH_MAX || !raw.startsWith("/") || raw.startsWith("//") || /[\u0000-\u0020\u007f-\u009f\u00a0\u2028\u2029\\]/.test(raw) || /[[\]*]/.test(beforeQuery(raw)) || // Security review: a dot segment, plain or escaped, collapses when the URL resolves (`/..//evil.com` becomes the
-  // path `//evil.com`, which the browser then reads as another site).
+  if (typeof raw !== "string" || raw.length === 0 || raw.length > GO_PATH_MAX || !raw.startsWith("/") || raw.startsWith("//") || /[\u0000-\u0020\u007f-\u009f\u00a0\u2028\u2029\\]/.test(raw) || /[[\]*]/.test(beforeQuery(raw)) ||
   DOT_SEGMENT.test(beforeQuery(raw)))
     return null;
   try {
@@ -7643,7 +7315,6 @@ function goPath(raw) {
 }
 var DOT_SEGMENT = /(^|\/)(\.|%2e){1,2}(\/|$)/i;
 
-// domain/covers-evidence.ts
 var NOT_CODE = /^docs\/|(^|\/)package\.json$|(^|\/)(node_modules|\.next|dist|coverage|__fixtures__|__snapshots__|e2e|tests?)\/|\.(md|markdown|mdx|test\.[cm]?[jt]sx?|spec\.[cm]?[jt]sx?|stories\.[cm]?[jt]sx?|snap|lock)$|\.generated\.[^/]+$|(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$|^drizzle\/meta\//;
 var FOLDER_FILES_MAX = 50;
 function isCoverableFile(path2) {
@@ -7652,7 +7323,7 @@ function isCoverableFile(path2) {
 function matchesCovers(glob, file) {
   const g = glob.split("/");
   const f = file.split("/");
-  const seen = /* @__PURE__ */ new Map();
+  const seen = new Map();
   const walk = (gi, fi) => {
     const key = gi * (f.length + 1) + fi;
     const known2 = seen.get(key);
@@ -7687,7 +7358,6 @@ function segmentMatches(pattern, segment) {
   return segment.length - at >= last.length && segment.endsWith(last);
 }
 
-// domain/docs-rules/code-index.ts
 var CODE_FILE_MAX_BYTES = 512 * 1024;
 var CODE_INDEX_MAX_FILES = 1e4;
 var CODE_INDEX_MAX_BYTES = 64 * 1024 * 1024;
@@ -7708,19 +7378,19 @@ var PACKAGE_IMPORT = /\bimport\s+(?:type\s+)?([\w$]+\s*,?\s*)?(?:\{([^{}]{0,1000
 var DECLARATION = /\b(?:function\*?|class|interface|type|enum|const|let|var|def|fn|func|struct)\s+([A-Za-z_$][\w$]*)/g;
 function buildCodeIndex(files2, read3, options = {}) {
   const now = options.now ?? Date.now;
-  const words = /* @__PURE__ */ new Set();
-  const declared = /* @__PURE__ */ new Map();
+  const words = new Set();
+  const declared = new Map();
   const started = now();
   let count = 0;
   let skipped2 = 0;
   let bytes = 0;
   let hasScript = false;
   let complete = true;
-  const envReads = /* @__PURE__ */ new Set();
-  const envDefaults = /* @__PURE__ */ new Map();
-  const signatures = /* @__PURE__ */ new Map();
-  const packageImports = /* @__PURE__ */ new Set();
-  const ui = /* @__PURE__ */ new Set();
+  const envReads = new Set();
+  const envDefaults = new Map();
+  const signatures = new Map();
+  const packageImports = new Set();
+  const ui = new Set();
   const isLocal = localSpecifier(files2, read3);
   for (const path2 of files2) {
     if (!isCodeFile(path2)) continue;
@@ -7775,7 +7445,6 @@ var ENV_READ = new RegExp(
     String.raw`\b(?:process\.env|import\.meta\.env|Deno\.env)\.${ENV_NAME}\b`,
     String.raw`\b(?:process\.env|import\.meta\.env|os\.environ|ENV)\[\s*["'\x60]${ENV_NAME}["'\x60]\s*\]`,
     String.raw`\b(?:Deno\.env\.get|os\.getenv|os\.environ\.get|getenv)\(\s*["']${ENV_NAME}["']`,
-    // A validated env object (`import { env } from "@/env"`, t3-env): `env.X`, never `foo.env.X` (caught above).
     String.raw`(?<![\w$.])env\.${ENV_NAME}\b`
   ].join("|"),
   "g"
@@ -7908,7 +7577,7 @@ function localSpecifier(files2, read3) {
       if (p) prefixes.push(p);
     }
   }
-  const folders = /* @__PURE__ */ new Set();
+  const folders = new Set();
   for (const f of files2) {
     const rel = f.startsWith("src/") ? f.slice(4) : f;
     if (rel.includes("/")) folders.add(rel.slice(0, rel.indexOf("/")));
@@ -7977,10 +7646,8 @@ function readUiText(text6, out) {
   }
 }
 
-// domain/frontmatter-read.ts
 var import_yaml = __toESM(require_dist());
 
-// domain/frontmatter.ts
 var BOM = "\uFEFF";
 var YAML_LINE = /^(?:#|-(?:[ \t]|$)|\.\.\.[ \t]*$|[^\s#:][^:]*:(?:[ \t]|$)|["'][^"']*["'][ \t]*:(?:[ \t]|$))/;
 var TOML_LINE = /^(?:#|\[{1,2}[^\]]+\]{1,2}[ \t]*(?:#.*)?$|["']?[\w.-]+["']?[ \t]*(?:\.[ \t]*["']?[\w-]+["']?[ \t]*)*=|[\]}]|"""|''')/;
@@ -8021,7 +7688,6 @@ function splitFrontmatter(raw) {
   return none;
 }
 
-// domain/frontmatter-read.ts
 var FRONTMATTER_MAX_CHARS = 16 * 1024;
 function frontmatterText(frontmatter) {
   const lines = frontmatter.replace(/^﻿/, "").split(/\r\n|\r|\n/);
@@ -8113,7 +7779,6 @@ function docTitle(raw, baseName3) {
   return frontmatterTitle(data) ?? firstBodyH1(body) ?? baseName3;
 }
 
-// domain/markdown-files.ts
 var SYNCED = /\.(?:md|markdown|mdown|mkdn)$/i;
 var NOT_SYNCED = /\.mdx$/i;
 function isSyncedMarkdown(path2) {
@@ -8127,15 +7792,13 @@ function markdownBaseName(path2) {
   return file.replace(SYNCED, "");
 }
 
-// domain/docs-rules/known-anchors.ts
-var known = /* @__PURE__ */ new WeakMap();
+var known = new WeakMap();
 var knownAnchors = (doc2) => known.get(doc2);
 function copyKnownAnchors(from, to) {
   const anchors = known.get(from);
   if (anchors) known.set(to, anchors);
 }
 
-// domain/docs-rules/input.ts
 var IMPLIED = {
   README: "readme",
   AGENTS: "agents",
@@ -8219,7 +7882,6 @@ function buildRepoInput(files2, read3, options = {}) {
   };
 }
 
-// domain/docs-rules/codeowners.ts
 var CODEOWNERS_PATHS = [
   ".github/CODEOWNERS",
   "CODEOWNERS",
@@ -8258,7 +7920,6 @@ function findCodeOwners(files2, read3) {
   return null;
 }
 
-// domain/docs-rules/markdown.ts
 var FENCE2 = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 var ATX = /^ {0,3}(#{1,6})(?:[ \t]+(.*))?$/;
 var SETEXT_1 = /^ {0,3}=+[ \t]*$/;
@@ -8289,7 +7950,7 @@ function plainHeading(text6) {
 function githubSlug(text6) {
   return plainHeading(text6).toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replace(/ /g, "-");
 }
-var cache = /* @__PURE__ */ new WeakMap();
+var cache = new WeakMap();
 function docAnchors(doc2) {
   return knownAnchors(doc2) ?? scanDoc(doc2).anchors;
 }
@@ -8306,8 +7967,8 @@ function scanBody(body, firstLine = 1) {
   const headings = [];
   const links2 = [];
   const fences = [];
-  const anchors = /* @__PURE__ */ new Set();
-  const slugCount = /* @__PURE__ */ new Map();
+  const anchors = new Set();
+  const slugCount = new Map();
   let words = 0;
   let orderedList = false;
   let fence = null;
@@ -8426,51 +8087,33 @@ function escapeRe(s2) {
   return s2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// domain/docs-rules/queries.ts
 var DEP = {
-  /** `fileSet.has(path)`. */
   file: (path2) => `f:${path2}`,
-  /** `folderSet.has(path)`. */
   folder: (path2) => `d:${path2}`,
-  /** `docByPath.get(path)` / `.has(path)`: the doc at that path, as checked. */
   doc: (path2) => `doc:${path2}`,
-  /** `input.read(path)`: a file's text. */
   read: (path2) => `r:${path2}`,
-  /** filesNamed: the tracked files with this name. */
   basename: (name) => `bn:${name}`,
-  /** folderEndsWith: is there a folder whose path ends with this (`/x/y`)? */
   folderTail: (tail) => `ds:${tail}`,
-  /** filesByLowercase: the tracked files whose lower-case path is this. */
   lowercase: (path2) => `ci:${path2}`,
-  /** coversAnyFile: does a `covers` glob match any tracked file? */
   coversAny: (glob) => `cov:${glob}`,
-  /** coversFileCount: how many tracked files a `covers` glob matches. */
   coversCount: (glob) => `covn:${glob}`,
-  /** derived: a table worked out from the repository's paths and its files besides docs (routes, commands). */
   derived: (name) => `dv:${name}`,
-  /**
-   * derivedLookup: one answer from a derived table (is `x` a script?). The key carries the answer, so a later run
-   * whose table changed asks only these again (lookupKeyChanged), not every doc that read the table.
-   */
   derivedLookup: (name, arg, answer) => `dl:${name}|${arg}|${answer}`,
-  /** The repository's CODEOWNERS (`ctx.codeOwners`). */
   owners: "owners",
-  /** Every tracked path (a walk of `files`, `fileSet` or `folderSet`): any added or removed file. */
   allFiles: "files:*",
-  /** Every doc (a walk of `input.docs`, `allDocs` or `docByPath`): any doc's text, any doc added or removed. */
   allDocs: "docs:*"
 };
-var tracking = /* @__PURE__ */ new WeakMap();
+var tracking = new WeakMap();
 var baseOf = (ctx) => tracking.get(ctx)?.base ?? ctx;
 var note = (ctx, key) => tracking.get(ctx)?.record(key);
-var basenameCache = /* @__PURE__ */ new WeakMap();
+var basenameCache = new WeakMap();
 var baseName = (path2) => path2.slice(path2.lastIndexOf("/") + 1);
 function filesNamed(ctx, name) {
   note(ctx, DEP.basename(name));
   const base7 = baseOf(ctx);
   let map3 = basenameCache.get(base7.fileSet);
   if (!map3) {
-    map3 = /* @__PURE__ */ new Map();
+    map3 = new Map();
     for (const f of base7.input.files) {
       const b = baseName(f);
       const list3 = map3.get(b);
@@ -8500,7 +8143,7 @@ function coversFileCount(ctx, glob) {
   note(ctx, DEP.coversCount(glob));
   return baseOf(ctx).input.files.filter((f) => matchesCovers(glob, f)).length;
 }
-var DERIVED = /* @__PURE__ */ new Map();
+var DERIVED = new Map();
 function registerDerived(name, compute) {
   DERIVED.set(name, compute);
   return (ctx) => {
@@ -8508,7 +8151,7 @@ function registerDerived(name, compute) {
     return compute(baseOf(ctx));
   };
 }
-var LOOKUPS = /* @__PURE__ */ new Map();
+var LOOKUPS = new Map();
 function registerDerivedLookup(name, compute, look) {
   registerDerived(name, compute);
   const answer = (ctx, arg) => look(compute(ctx), arg);
@@ -8521,7 +8164,6 @@ function registerDerivedLookup(name, compute, look) {
   };
 }
 
-// domain/docs-rules/covers.ts
 function coversOf(doc2) {
   const v = doc2.fm.problem === null ? doc2.fm.data?.covers : void 0;
   const list3 = Array.isArray(v) ? v : v === void 0 ? [] : [v];
@@ -8584,7 +8226,6 @@ var coversTooBroad = {
 };
 var COVERS_RULES = [coversNoMatch, coversTooBroad];
 
-// domain/docs-rules/code-changed.ts
 var CODE_CHANGED_RULE = "docs/code-changed-without-doc";
 var DOCS_NOT_NEEDED_LABEL = "docs-not-needed";
 var DOCS_REVIEWED_TRAILER = "Docs-reviewed";
@@ -8669,7 +8310,7 @@ function ignoredByPath(f, settings) {
   return settings.ignore.some((g) => paths2.some((p) => matchesCovers(g, p)));
 }
 function formattingOnlyCheck(patch) {
-  const seen = /* @__PURE__ */ new Map();
+  const seen = new Map();
   return (f) => {
     let v = seen.get(f);
     if (v === void 0) {
@@ -8690,7 +8331,7 @@ function docsForChange(input2) {
   const moves = files2.filter(
     (f) => f.status === "renamed" && f.from !== void 0 && isCoverableFile(f.from) && isCoverableFile(f.path)
   );
-  const edited = /* @__PURE__ */ new Map();
+  const edited = new Map();
   for (const f of files2) if (f.status !== "removed") edited.set(f.path, f);
   const reviewed = new Set((changes2.docsReviewed ?? []).map(repoPath));
   const labelled = (changes2.labels ?? []).some(
@@ -8827,7 +8468,6 @@ var codeChangedWithoutDoc = {
   }
 };
 
-// domain/standard-names.ts
 var isMapping2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var ilumdBlock = (fm) => isMapping2(fm.ilumd) ? fm.ilumd : {};
 function checklistFields(fm) {
@@ -8866,7 +8506,6 @@ function releaseFields(fm) {
   return out;
 }
 
-// domain/doc-links.ts
 var SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 var CONTROL = /[\u0000-\u001f\u007f]/;
 var MAX_HREF = 2048;
@@ -8916,11 +8555,9 @@ function docLinkCandidates(path2, folder = false) {
   return [path2, `${path2}.md`, `${path2}/README.md`, `${path2}/index.md`];
 }
 
-// domain/help-order.ts
 var HELP_RECENT_DAYS = 30;
 var WINDOW_MS = HELP_RECENT_DAYS * 864e5;
 
-// domain/help-page.ts
 var ROUTES_MAX = 20;
 var ROLES_MAX = 20;
 var ROLE_MAX_CHARS = 64;
@@ -8949,7 +8586,7 @@ function parseHelpMeta(raw) {
   if (problem !== null || !isRecord(fm)) return unread;
   const routes = [];
   let invalidRoutes = 0;
-  const over = /* @__PURE__ */ new Set();
+  const over = new Set();
   for (const r of asList(fm.routes)) {
     const pattern = normaliseRoute(r);
     if (!pattern) invalidRoutes++;
@@ -8972,7 +8609,6 @@ function parseHelpMeta(raw) {
   return { routes, roles, invalidRoutes };
 }
 
-// domain/docs-rules/map.ts
 var ROUTE_MAP_VERSION = 1;
 var isMapping3 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var asList2 = (v) => v === void 0 || v === null ? [] : Array.isArray(v) ? v : [v];
@@ -8981,7 +8617,7 @@ function docRoutes(doc2) {
   const f = doc2.fm.problem === null ? doc2.fm.data : null;
   if (!f) return [];
   const help = isMapping3(f.ilumd) && isMapping3(f.ilumd.help) ? f.ilumd.help.routes : [];
-  const out = /* @__PURE__ */ new Set();
+  const out = new Set();
   for (const r of [...asList2(f.routes), ...asList2(help)]) {
     const p = normaliseRoute(r);
     if (p) out.add(p);
@@ -8989,7 +8625,7 @@ function docRoutes(doc2) {
   return [...out].sort();
 }
 function buildRouteMap(docs) {
-  const routes = /* @__PURE__ */ new Map();
+  const routes = new Map();
   const mapped = [];
   for (const doc2 of docs) {
     const list3 = docRoutes(doc2);
@@ -9007,7 +8643,6 @@ function buildRouteMap(docs) {
   };
 }
 
-// domain/docs-rules/accuracy.ts
 var base2 = {
   dimension: "accuracy",
   context: "repo",
@@ -9059,7 +8694,7 @@ function proseOf(line, spans) {
     out = out.slice(0, s2.start) + " ".repeat(s2.end - s2.start) + out.slice(s2.end);
   return out;
 }
-var proseCache = /* @__PURE__ */ new WeakMap();
+var proseCache = new WeakMap();
 function proseLines(doc2) {
   const known2 = proseCache.get(doc2);
   if (known2) return known2;
@@ -9091,7 +8726,7 @@ function fencedLines(doc2) {
   }
   return out;
 }
-var SHELL_FENCE = /* @__PURE__ */ new Set([
+var SHELL_FENCE = new Set([
   "",
   "sh",
   "bash",
@@ -9181,9 +8816,9 @@ function ignoreTokens(body) {
   return out;
 }
 function ignoreMatchFrom(tokens, path2, from) {
-  let at = /* @__PURE__ */ new Set([from]);
+  let at = new Set([from]);
   for (const t of tokens) {
-    const next = /* @__PURE__ */ new Set();
+    const next = new Set();
     for (const i of at) {
       if (t.kind === "char") {
         if (path2[i] === t.ch) next.add(i + 1);
@@ -9297,8 +8932,6 @@ var pathMissing = {
         reports.push({
           file: doc2.path,
           line: line.line,
-          // The file it may mean isn't named (#762: a stored finding mustn't reveal a file its reader can't open); the
-          // fix carries the exact path for `ilumd-docs fix`.
           message: one3 ? `\`${claim}\` doesn't exist, but one file in the repository has its name. Fix the path (\`ilumd-docs fix\` can), or remove it if the file is gone.` : `\`${claim}\` doesn't exist in the repository. Fix the path, or remove it if the ${claim.endsWith("/") ? "folder" : "file"} is gone.`,
           ...fixable ? {
             fix: [
@@ -9327,7 +8960,7 @@ var BUILTIN = {
       " "
     )
   ),
-  bun: /* @__PURE__ */ new Set()
+  bun: new Set()
 };
 var LOCKFILE = [
   [/(?:^|\/)(?:package-lock\.json|npm-shrinkwrap\.json)$/, "npm"],
@@ -9353,7 +8986,7 @@ var BIN_OF = {
   "@commitlint/cli": ["commitlint"],
   "@electron-forge/cli": ["electron-forge"]
 };
-var commandsCache = /* @__PURE__ */ new WeakMap();
+var commandsCache = new WeakMap();
 var commandTools = registerDerived("accuracy/command-tools", (ctx) => {
   const { managers, scripts, targets } = computeCommands(ctx);
   const usable = [];
@@ -9377,12 +9010,12 @@ function computeCommands(ctx) {
   const known2 = commandsCache.get(ctx.fileSet);
   if (known2) return known2;
   const files2 = ctx.input.files;
-  const managers = /* @__PURE__ */ new Set();
+  const managers = new Set();
   const packages = files2.filter(
     (f) => PACKAGE_JSON.test(f) && !SKIP_PACKAGE.test(f)
   );
-  let scripts = /* @__PURE__ */ new Set();
-  const bins = /* @__PURE__ */ new Set();
+  let scripts = new Set();
+  const bins = new Set();
   if (packages.length > PACKAGE_JSON_MAX) scripts = null;
   else
     for (const path2 of packages) {
@@ -9421,7 +9054,7 @@ function computeCommands(ctx) {
   let targets = null;
   const makefiles = files2.filter((f) => MAKEFILE.test(f));
   if (makefiles.length > 0) {
-    targets = /* @__PURE__ */ new Set();
+    targets = new Set();
     for (const path2 of makefiles) {
       const text6 = ctx.input.read?.(path2) ?? null;
       const found = text6 === null ? null : makeTargets(text6);
@@ -9437,7 +9070,7 @@ function computeCommands(ctx) {
   return out;
 }
 function makeTargets(text6) {
-  const out = /* @__PURE__ */ new Set();
+  const out = new Set();
   for (const line of text6.split(/\r\n|\r|\n/)) {
     if (/^-?s?include\s/.test(line)) return null;
     const names = /^([^\s:#=\t][^:=#]*?)\s*::?(?!=)/.exec(line)?.[1];
@@ -9530,7 +9163,7 @@ var ENV_ANY = /^[A-Z][A-Z0-9_]*[A-Z0-9]$/;
 var ENV_PLATFORM = /^(?:NODE_ENV|NODE_OPTIONS|NODE_AUTH_TOKEN|NPM_TOKEN|CI|PATH|HOME|USER|SHELL|PWD|TMPDIR|TEMP|TMP|LANG|TZ|DEBUG|EDITOR|FORCE_COLOR|NO_COLOR|HTTP_PROXY|HTTPS_PROXY|NO_PROXY|PORT|HOSTNAME|NEXT_RUNTIME|NEXT_TELEMETRY_DISABLED|GOOGLE_APPLICATION_CREDENTIALS|SENTRY_AUTH_TOKEN|CODECOV_TOKEN|SUPABASE_ACCESS_TOKEN|MSYSTEM|(?:GITHUB|RUNNER|ACTIONS|VERCEL|NPM_CONFIG|AWS|DOCKER|PLAYWRIGHT|TURBO|COREPACK|PNPM|YARN|XDG|LC|ANDROID|JAVA|PYTHON|GIT|MSYS)_[A-Z0-9_]*)$/;
 var ENV_CONTEXT = /\b(?:env|environment|variables?|secrets?)\b|\.env\b/i;
 var ENV_HEADING = /\b(?:env|environment|variables?|secrets?)\b/i;
-var ENV_FENCE = /* @__PURE__ */ new Set([
+var ENV_FENCE = new Set([
   ...SHELL_FENCE,
   "env",
   "dotenv",
@@ -9718,7 +9351,6 @@ var ACCURACY_RULES = [
   unverifiedMarker
 ];
 
-// domain/docs-rules/agents-index.ts
 var INDEX_START = "<!-- ilumd:docs-index -->";
 var INDEX_END = "<!-- /ilumd:docs-index -->";
 var INDEX_MAX_LINES = 40;
@@ -9777,7 +9409,7 @@ var parentOf = (prefix) => {
   return segs.length === 1 ? "" : `${segs.slice(0, -1).join("/")}/`;
 };
 function docsAreas(docs, maxAreas = INDEX_AREA_LINES) {
-  const areas = /* @__PURE__ */ new Map();
+  const areas = new Map();
   for (const doc2 of docs)
     for (const glob of doc2.covers) {
       const prefix = areaOf(glob);
@@ -9790,7 +9422,7 @@ function docsAreas(docs, maxAreas = INDEX_AREA_LINES) {
   while (areas.size > limit) {
     const deepest = Math.max(...[...areas.keys()].map(depthOf));
     if (deepest <= 1) break;
-    const groups = /* @__PURE__ */ new Map();
+    const groups = new Map();
     for (const prefix of areas.keys())
       if (depthOf(prefix) === deepest) {
         const p = parentOf(prefix);
@@ -9810,7 +9442,7 @@ function docsAreas(docs, maxAreas = INDEX_AREA_LINES) {
     areas.set(parent, merged);
   }
   return [...areas].map(([prefix, entries]) => {
-    const byDoc = /* @__PURE__ */ new Map();
+    const byDoc = new Map();
     for (const e of entries) {
       const seen = byDoc.get(e.doc.path);
       if (!seen || e.depth > seen.depth)
@@ -9947,7 +9579,7 @@ function areaSlug(prefix) {
   return s2 || "root";
 }
 function areaStems(areas) {
-  const used = /* @__PURE__ */ new Map();
+  const used = new Map();
   return areas.map((a) => {
     const base7 = areaSlug(a.prefix);
     const n = (used.get(base7) ?? 0) + 1;
@@ -10018,7 +9650,6 @@ function sameText(a, b) {
   return norm(a) === norm(b);
 }
 
-// domain/docs-rules/agents.ts
 var AGENTS_MD_MAX_LINES = 200;
 var AGENTS_CHAIN_MAX_BYTES = 32 * 1024;
 var COPILOT_INSTRUCTIONS_MAX_CHARS = 4e3;
@@ -10370,7 +10001,6 @@ var AGENT_RULES = [
   pointerRulesStale
 ];
 
-// domain/docs-rules/claims.ts
 var base4 = {
   dimension: "accuracy",
   context: "repo",
@@ -10422,7 +10052,7 @@ function configSegs(source) {
     return { kind: "static", text: g };
   });
 }
-var tableCache = /* @__PURE__ */ new WeakMap();
+var tableCache = new WeakMap();
 var routeTable = registerDerived("accuracy/routes", computeRoutes);
 function computeRoutes(ctx) {
   if (tableCache.has(ctx.fileSet)) return tableCache.get(ctx.fileSet) ?? null;
@@ -10435,7 +10065,7 @@ function computeRoutes(ctx) {
     if (/"next"\s*:/.test(pkg)) bases.add("");
   }
   const routes = [];
-  const publicFiles = /* @__PURE__ */ new Set();
+  const publicFiles = new Set();
   let redirectsKnown = true;
   for (const b of bases) {
     const appRoots = [join(b, "app"), join(b, "src/app")];
@@ -10510,7 +10140,7 @@ function computeRoutes(ctx) {
 }
 var DOC_PARAM = /^(?:\[[^\]]+\]|:[\w-]+|\{[^}]+\}|<[^>]+>|\*)$/;
 function routeMatches(segs, doc2) {
-  const memo = /* @__PURE__ */ new Map();
+  const memo = new Map();
   const go = (i, j) => {
     const key = `${i},${j}`;
     const known2 = memo.get(key);
@@ -11100,7 +10730,7 @@ var sameBlock = (a, b) => {
   return x.length === y.length && x.every((l, i) => l === y[i]);
 };
 function driftReports(doc2, drifts, what) {
-  const blocks = /* @__PURE__ */ new Map();
+  const blocks = new Map();
   for (const d of drifts)
     if (d.lines && d.marker.block)
       blocks.set(d.marker.block.open, {
@@ -11217,9 +10847,8 @@ var CLAIM_RULES = [
   outputStale
 ];
 
-// domain/docs-rules/contracts.ts
 var CONTRACT_NAMES_MAX = 10;
-var LIFECYCLE = /* @__PURE__ */ new Set([
+var LIFECYCLE = new Set([
   "preinstall",
   "install",
   "postinstall",
@@ -11302,7 +10931,6 @@ var contractUndocumented = {
 };
 var CONTRACT_RULES = [contractUndocumented];
 
-// domain/docs-rules/fm.ts
 var DOC_TYPES = [
   "tutorial",
   "how-to",
@@ -11396,7 +11024,7 @@ var duplicateKey = problemRule(
   "A key written twice makes the front matter unreadable.",
   "The front matter has the same key twice, so none of it is read. Keep one of them.",
   (doc2) => {
-    const seen = /* @__PURE__ */ new Set();
+    const seen = new Set();
     const lines = (doc2.fm.frontmatter ?? "").split(/\r\n|\r|\n/);
     for (const [k, l] of lines.slice(1, -1).entries()) {
       const key = /^["']?([^\s"'#:][^:"']*?)["']?[ \t]*:(?:[ \t]|$)/.exec(
@@ -11467,8 +11095,6 @@ var titleH1Mismatch = {
         file: doc2.path,
         line: h1.line,
         message: `The front matter title "${title}" and the first heading "${plainHeading(h1.text)}" differ. ilumd shows the title; make them the same, or remove the heading.`,
-        // The front matter wins (plan j.9): the heading takes the title's words. A title that would end the heading
-        // early (a line break) is left for a person.
         ...h1.text && !/[\r\n]/.test(title) ? {
           fix: [
             {
@@ -11522,8 +11148,6 @@ var descriptionMissing = {
         ...draft ? {
           fix: [setOp(["description"], draft)],
           fixReview: "the description is drafted from the first paragraph: check it says what the doc is for",
-          // rdocs Sources (F5f) — an FAQ's first paragraph answers its first question ("Yes. Turn on online
-          // booking…"): never written as the doc's description. Held, so a fix PR names it and leaves it out.
           ...answersAQuestion(doc2.fm.body) ? { fixHeld: DRAFT_IS_AN_ANSWER } : {}
         } : {}
       }
@@ -11640,7 +11264,7 @@ var descriptionDuplicate = {
   scope: "repo",
   docs: "Each doc's description is unique in the repository, so search results can be told apart.",
   check(input2) {
-    const byText2 = /* @__PURE__ */ new Map();
+    const byText2 = new Map();
     for (const doc2 of input2.docs) {
       const d = doc2.implied ? null : text(fields(doc2)?.description);
       if (!d) continue;
@@ -11655,9 +11279,6 @@ var descriptionDuplicate = {
         out.push({
           file: doc2.path,
           line: fmKeyLine(doc2, "description"),
-          // No other path in the message: ilumd stores findings for curators (#762, doc_findings), and a client Curator
-          // must never learn the path of an agency-only or confidential doc from another doc's finding. The CLI user can
-          // search the repo for the same description.
           message: `${others === 1 ? "Another doc in this repository has" : `${others} other docs in this repository have`} the same description. Make each one say what that doc is for.`
         });
       }
@@ -11732,8 +11353,6 @@ var hasOwner = (v) => Array.isArray(v) ? v.some((x) => text(x) !== null) : text(
 var ownerMissing = {
   id: "fm/owner-missing",
   defaultSeverity: "info",
-  // The plan's fix ("from CODEOWNERS") can never apply: the rule fires only when CODEOWNERS gives the doc no owner, and
-  // copying an owner from an earlier line that a later one overrides would undo a deliberate un-owning.
   fixable: false,
   dimension: "ownership",
   context: "repo",
@@ -11755,7 +11374,7 @@ var ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 function isIsoDate(v) {
   const m = ISO_DATE.exec(v);
   if (!m) return false;
-  const d = /* @__PURE__ */ new Date(`${v}T00:00:00Z`);
+  const d = new Date(`${v}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
 }
 var lastReviewedInvalid = {
@@ -11853,7 +11472,6 @@ function legacyFields(doc2, f) {
       push2({
         key: "checklist",
         now: "`ilumd.checklist`",
-        // Key by key, so an `id` already moved in beside them survives.
         fix: isMapping4(f.checklist) ? Object.keys(f.checklist).map(
           (k) => rename(["checklist", k], ["ilumd", "checklist", k])
         ) : void 0
@@ -11906,10 +11524,7 @@ function legacyFields(doc2, f) {
       push2({
         key: "status",
         now: "`draft: true`",
-        // Renamed in place, then set, so `draft` takes `status`'s place; an explicit `draft` already there wins (b.5).
         fix: f.draft === void 0 ? [rename(["status"], ["draft"]), setOp(["draft"], true)] : [del(["status"])],
-        // Held for a person: the older `status: draft` (help-guides) meant "not verified yet" and hid nothing, while
-        // `draft: true` keeps the doc off every reader-facing surface. Setting it could hide a doc readers rely on.
         held: DRAFT_IS_A_DECISION
       });
     if (s2 === "live")
@@ -11970,7 +11585,6 @@ var ILUMD_KEYS = {
     "prerequisites",
     "product_gaps",
     "depends_on_decisions",
-    // Older names under help: fm/legacy-field reports them.
     "verified",
     "figures"
   ],
@@ -11987,7 +11601,6 @@ var ILUMD_KEYS = {
     "when_stale",
     "items"
   ],
-  // Reserved, unused in 0.1.
   variants: null,
   portal: null
 };
@@ -12051,7 +11664,6 @@ var FM_RULES = [
   unknownIlumdField
 ];
 
-// node_modules/ccount/index.js
 function ccount(value, character) {
   const source = String(value);
   if (typeof character !== "string") {
@@ -12066,18 +11678,14 @@ function ccount(value, character) {
   return count;
 }
 
-// node_modules/devlop/lib/default.js
 function ok() {
 }
 
-// node_modules/micromark-util-character/index.js
 var asciiAlpha = regexCheck(/[A-Za-z]/);
 var asciiAlphanumeric = regexCheck(/[\dA-Za-z]/);
 var asciiAtext = regexCheck(/[#-'*+\--9=?A-Z^-~]/);
 function asciiControl(code3) {
   return (
-    // Special whitespace codes (which have negative values), C0 and Control
-    // character DEL
     code3 !== null && (code3 < 32 || code3 === 127)
   );
 }
@@ -12102,7 +11710,6 @@ function regexCheck(regex) {
   }
 }
 
-// node_modules/mdast-util-find-and-replace/node_modules/escape-string-regexp/index.js
 function escapeStringRegexp(string3) {
   if (typeof string3 !== "string") {
     throw new TypeError("Expected a string");
@@ -12110,22 +11717,7 @@ function escapeStringRegexp(string3) {
   return string3.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
 }
 
-// node_modules/unist-util-is/lib/index.js
 var convert = (
-  // Note: overloads in JSDoc can’t yet use different `@template`s.
-  /**
-   * @type {(
-   *   (<Condition extends string>(test: Condition) => (node: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node & {type: Condition}) &
-   *   (<Condition extends Props>(test: Condition) => (node: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node & Condition) &
-   *   (<Condition extends TestFunction>(test: Condition) => (node: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node & Predicate<Condition, Node>) &
-   *   ((test?: null | undefined) => (node?: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node) &
-   *   ((test?: Test) => Check)
-   * )}
-   */
-  /**
-   * @param {Test} [test]
-   * @returns {Check}
-   */
   (function(test) {
     if (test === null || test === void 0) {
       return ok2;
@@ -12135,10 +11727,7 @@ var convert = (
     }
     if (typeof test === "object") {
       return Array.isArray(test) ? anyFactory(test) : (
-        // Cast because `ReadonlyArray` goes into the above but `isArray`
-        // narrows to `Array`.
         propertiesFactory(
-          /** @type {Props} */
           test
         )
       );
@@ -12166,14 +11755,11 @@ function anyFactory(tests) {
 }
 function propertiesFactory(check) {
   const checkAsRecord = (
-    /** @type {Record<string, unknown>} */
     check
   );
   return castFactory(all2);
   function all2(node2) {
     const nodeAsRecord = (
-      /** @type {Record<string, unknown>} */
-      /** @type {unknown} */
       node2
     );
     let key;
@@ -12209,12 +11795,10 @@ function looksLikeANode(value) {
   return value !== null && typeof value === "object" && "type" in value;
 }
 
-// node_modules/unist-util-visit-parents/lib/color.node.js
 function color(d) {
   return "\x1B[33m" + d + "\x1B[39m";
 }
 
-// node_modules/unist-util-visit-parents/lib/index.js
 var empty = [];
 var CONTINUE = true;
 var EXIT = false;
@@ -12232,14 +11816,11 @@ function visitParents(tree, test, visitor, reverse) {
   factory(tree, void 0, [])();
   function factory(node2, index2, parents) {
     const value = (
-      /** @type {Record<string, unknown>} */
       node2 && typeof node2 === "object" ? node2 : {}
     );
     if (typeof value.type === "string") {
       const name = (
-        // `hast`
         typeof value.tagName === "string" ? value.tagName : (
-          // `xast`
           typeof value.name === "string" ? value.name : void 0
         )
       );
@@ -12261,7 +11842,6 @@ function visitParents(tree, test, visitor, reverse) {
       }
       if ("children" in node2 && node2.children) {
         const nodeAsParent = (
-          /** @type {UnistParent} */
           node2
         );
         if (nodeAsParent.children && result[0] !== SKIP) {
@@ -12291,7 +11871,6 @@ function toResult(value) {
   return value === null || value === void 0 ? empty : [value];
 }
 
-// node_modules/mdast-util-find-and-replace/lib/index.js
 function findAndReplace(tree, list3, options) {
   const settings = options || {};
   const ignored = convert(settings.ignore || []);
@@ -12396,7 +11975,6 @@ function toFunction(replace2) {
   };
 }
 
-// node_modules/mdast-util-gfm-autolink-literal/lib/index.js
 var inConstruct = "phrasing";
 var notInConstruct = ["autolink", "link", "image", "label"];
 function gfmAutolinkLiteralFromMarkdown() {
@@ -12502,8 +12080,7 @@ function findUrl(_, protocol, domain2, path2, match) {
 }
 function findEmail(_, atext, label, match) {
   if (
-    // Not an expected previous character.
-    !previous(match, true) || // Label ends in not allowed character.
+    !previous(match, true) ||
     /[-\d_]$/.test(label)
   ) {
     return false;
@@ -12542,16 +12119,14 @@ function splitUrl(url) {
 }
 function previous(match, email) {
   const code3 = match.input.charCodeAt(match.index - 1);
-  return (match.index === 0 || unicodeWhitespace(code3) || unicodePunctuation(code3)) && // If it’s an email, the previous character should not be a slash.
+  return (match.index === 0 || unicodeWhitespace(code3) || unicodePunctuation(code3)) &&
   (!email || code3 !== 47);
 }
 
-// node_modules/micromark-util-normalize-identifier/index.js
 function normalizeIdentifier(value) {
   return value.replace(/[\t\n\r ]+/g, " ").replace(/^ | $/g, "").toLowerCase().toUpperCase();
 }
 
-// node_modules/mdast-util-gfm-footnote/lib/index.js
 footnoteReference.peek = footnoteReferencePeek;
 function enterFootnoteCallString() {
   this.buffer();
@@ -12631,7 +12206,6 @@ function gfmFootnoteToMarkdown(options) {
   }
   return {
     handlers: { footnoteDefinition, footnoteReference },
-    // This is on by default already.
     unsafe: [{ character: "[", inConstruct: ["label", "phrasing", "reference"] }]
   };
   function footnoteDefinition(node2, _, state, info) {
@@ -12664,7 +12238,6 @@ function mapAll(line, index2, blank) {
   return (blank ? "" : "    ") + line;
 }
 
-// node_modules/mdast-util-gfm-strikethrough/lib/index.js
 var constructsWithoutStrikethrough = [
   "autolink",
   "destinationLiteral",
@@ -12716,7 +12289,6 @@ function peekDelete() {
   return "~";
 }
 
-// node_modules/markdown-table/index.js
 function defaultStringLength(value) {
   return value.length;
 }
@@ -12824,8 +12396,7 @@ function markdownTable(table, options) {
       if (settings.delimiterStart !== false && !columnIndex) {
         line.push("|");
       }
-      if (settings.padding !== false && // Don’t add the opening space if we’re not aligning and the cell is
-      // empty: there will be a closing space.
+      if (settings.padding !== false &&
       !(settings.alignDelimiters === false && cell === "") && (settings.delimiterStart !== false || columnIndex)) {
         line.push(" ");
       }
@@ -12857,7 +12428,6 @@ function toAlignment(value) {
   return code3 === 67 || code3 === 99 ? 99 : code3 === 76 || code3 === 108 ? 108 : code3 === 82 || code3 === 114 ? 114 : 0;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/blockquote.js
 function blockquote(node2, _, state, info) {
   const exit3 = state.enter("blockquote");
   const tracker = state.createTracker(info);
@@ -12874,7 +12444,6 @@ function map(line, _, blank) {
   return ">" + (blank ? "" : " ") + line;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/pattern-in-scope.js
 function patternInScope(stack, pattern) {
   return listInScope(stack, pattern.inConstruct, true) && !listInScope(stack, pattern.notInConstruct, false);
 }
@@ -12894,7 +12463,6 @@ function listInScope(stack, list3, none) {
   return false;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/break.js
 function hardBreak(_, _1, state, info) {
   let index2 = -1;
   while (++index2 < state.unsafe.length) {
@@ -12905,7 +12473,6 @@ function hardBreak(_, _1, state, info) {
   return "\\\n";
 }
 
-// node_modules/longest-streak/index.js
 function longestStreak(value, substring) {
   const source = String(value);
   let index2 = source.indexOf(substring);
@@ -12929,17 +12496,15 @@ function longestStreak(value, substring) {
   return max;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/format-code-as-indented.js
 function formatCodeAsIndented(node2, state) {
   return Boolean(
-    state.options.fences === false && node2.value && // If there’s no info…
-    !node2.lang && // And there’s a non-whitespace character…
-    /[^ \r\n]/.test(node2.value) && // And the value doesn’t start or end in a blank…
+    state.options.fences === false && node2.value &&
+    !node2.lang &&
+    /[^ \r\n]/.test(node2.value) &&
     !/^[\t ]*(?:[\r\n]|$)|(?:^|[\r\n])[\t ]*$/.test(node2.value)
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-fence.js
 function checkFence(state) {
   const marker = state.options.fence || "`";
   if (marker !== "`" && marker !== "~") {
@@ -12950,7 +12515,6 @@ function checkFence(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/code.js
 function code(node2, _, state, info) {
   const marker = checkFence(state);
   const raw = node2.value || "";
@@ -13002,7 +12566,6 @@ function map2(line, _, blank) {
   return (blank ? "" : "    ") + line;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-quote.js
 function checkQuote(state) {
   const marker = state.options.quote || '"';
   if (marker !== '"' && marker !== "'") {
@@ -13013,7 +12576,6 @@ function checkQuote(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/definition.js
 function definition(node2, _, state, info) {
   const quote = checkQuote(state);
   const suffix = quote === '"' ? "Quote" : "Apostrophe";
@@ -13031,8 +12593,7 @@ function definition(node2, _, state, info) {
   value += tracker.move("]: ");
   subexit();
   if (
-    // If there’s no url, or…
-    !node2.url || // If there are control characters or whitespace.
+    !node2.url ||
     /[\0- \u007F]/.test(node2.url)
   ) {
     subexit = state.enter("destinationLiteral");
@@ -13069,7 +12630,6 @@ function definition(node2, _, state, info) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-emphasis.js
 function checkEmphasis(state) {
   const marker = state.options.emphasis || "*";
   if (marker !== "*" && marker !== "_") {
@@ -13080,12 +12640,10 @@ function checkEmphasis(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/encode-character-reference.js
 function encodeCharacterReference(code3) {
   return "&#x" + code3.toString(16).toUpperCase() + ";";
 }
 
-// node_modules/micromark-util-classify-character/index.js
 function classifyCharacter(code3) {
   if (code3 === null || markdownLineEndingOrSpace(code3) || unicodeWhitespace(code3)) {
     return 1;
@@ -13095,49 +12653,36 @@ function classifyCharacter(code3) {
   }
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/encode-info.js
 function encodeInfo(outside, inside, marker) {
   const outsideKind = classifyCharacter(outside);
   const insideKind = classifyCharacter(inside);
   if (outsideKind === void 0) {
     return insideKind === void 0 ? (
-      // Letter inside:
-      // we have to encode *both* letters for `_` as it is looser.
-      // it already forms for `*` (and GFMs `~`).
       marker === "_" ? { inside: true, outside: true } : { inside: false, outside: false }
     ) : insideKind === 1 ? (
-      // Whitespace inside: encode both (letter, whitespace).
       { inside: true, outside: true }
     ) : (
-      // Punctuation inside: encode outer (letter)
       { inside: false, outside: true }
     );
   }
   if (outsideKind === 1) {
     return insideKind === void 0 ? (
-      // Letter inside: already forms.
       { inside: false, outside: false }
     ) : insideKind === 1 ? (
-      // Whitespace inside: encode both (whitespace).
       { inside: true, outside: true }
     ) : (
-      // Punctuation inside: already forms.
       { inside: false, outside: false }
     );
   }
   return insideKind === void 0 ? (
-    // Letter inside: already forms.
     { inside: false, outside: false }
   ) : insideKind === 1 ? (
-    // Whitespace inside: encode inner (whitespace).
     { inside: true, outside: false }
   ) : (
-    // Punctuation inside: already forms.
     { inside: false, outside: false }
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/emphasis.js
 emphasis.peek = emphasisPeek;
 function emphasis(node2, _, state, info) {
   const marker = checkEmphasis(state);
@@ -13177,7 +12722,6 @@ function emphasisPeek(_, _1, state) {
   return state.options.emphasis || "*";
 }
 
-// node_modules/unist-util-visit/lib/index.js
 function visit(tree, testOrVisitor, visitorOrReverse, maybeReverse) {
   let reverse;
   let test;
@@ -13199,7 +12743,6 @@ function visit(tree, testOrVisitor, visitorOrReverse, maybeReverse) {
   }
 }
 
-// node_modules/mdast-util-to-string/lib/index.js
 var emptyOptions = {};
 function toString(value, options) {
   const settings = options || emptyOptions;
@@ -13236,7 +12779,6 @@ function node(value) {
   return Boolean(value && typeof value === "object");
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/format-heading-as-setext.js
 function formatHeadingAsSetext(node2, state) {
   let literalWithBreak = false;
   visit(node2, function(node3) {
@@ -13250,7 +12792,6 @@ function formatHeadingAsSetext(node2, state) {
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/heading.js
 function heading(node2, _, state, info) {
   const rank = Math.max(Math.min(6, node2.depth || 1), 1);
   const tracker = state.createTracker(info);
@@ -13265,9 +12806,7 @@ function heading(node2, _, state, info) {
     subexit2();
     exit4();
     return value2 + "\n" + (rank === 1 ? "=" : "-").repeat(
-      // The whole size…
-      value2.length - // Minus the position of the character after the last EOL (or
-      // 0 if there is none)…
+      value2.length -
       (Math.max(value2.lastIndexOf("\r"), value2.lastIndexOf("\n")) + 1)
     );
   }
@@ -13292,7 +12831,6 @@ function heading(node2, _, state, info) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/html.js
 html.peek = htmlPeek;
 function html(node2) {
   return node2.value || "";
@@ -13301,7 +12839,6 @@ function htmlPeek() {
   return "<";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/image.js
 image.peek = imagePeek;
 function image(node2, _, state, info) {
   const quote = checkQuote(state);
@@ -13316,8 +12853,7 @@ function image(node2, _, state, info) {
   value += tracker.move("](");
   subexit();
   if (
-    // If there’s no url but there is a title…
-    !node2.url && node2.title || // If there are control characters or whitespace.
+    !node2.url && node2.title ||
     /[\0- \u007F]/.test(node2.url)
   ) {
     subexit = state.enter("destinationLiteral");
@@ -13358,7 +12894,6 @@ function imagePeek() {
   return "!";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/image-reference.js
 imageReference.peek = imageReferencePeek;
 function imageReference(node2, _, state, info) {
   const type = node2.referenceType;
@@ -13397,7 +12932,6 @@ function imageReferencePeek() {
   return "!";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/inline-code.js
 inlineCode.peek = inlineCodePeek;
 function inlineCode(node2, _, state) {
   let value = node2.value || "";
@@ -13428,22 +12962,19 @@ function inlineCodePeek() {
   return "`";
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/format-link-as-autolink.js
 function formatLinkAsAutolink(node2, state) {
   const raw = toString(node2);
   return Boolean(
-    !state.options.resourceLink && // If there’s a url…
-    node2.url && // And there’s a no title…
-    !node2.title && // And the content of `node` is a single text node…
-    node2.children && node2.children.length === 1 && node2.children[0].type === "text" && // And if the url is the same as the content…
-    (raw === node2.url || "mailto:" + raw === node2.url) && // And that starts w/ a protocol…
-    /^[a-z][a-z+.-]+:/i.test(node2.url) && // And that doesn’t contain ASCII control codes (character escapes and
-    // references don’t work), space, or angle brackets…
+    !state.options.resourceLink &&
+    node2.url &&
+    !node2.title &&
+    node2.children && node2.children.length === 1 && node2.children[0].type === "text" &&
+    (raw === node2.url || "mailto:" + raw === node2.url) &&
+    /^[a-z][a-z+.-]+:/i.test(node2.url) &&
     !/[\0- <>\u007F]/.test(node2.url)
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/link.js
 link.peek = linkPeek;
 function link(node2, _, state, info) {
   const quote = checkQuote(state);
@@ -13481,8 +13012,7 @@ function link(node2, _, state, info) {
   value += tracker.move("](");
   subexit();
   if (
-    // If there’s no url but there is a title…
-    !node2.url && node2.title || // If there are control characters or whitespace.
+    !node2.url && node2.title ||
     /[\0- \u007F]/.test(node2.url)
   ) {
     subexit = state.enter("destinationLiteral");
@@ -13523,7 +13053,6 @@ function linkPeek(node2, _, state) {
   return formatLinkAsAutolink(node2, state) ? "<" : "[";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/link-reference.js
 linkReference.peek = linkReferencePeek;
 function linkReference(node2, _, state, info) {
   const type = node2.referenceType;
@@ -13562,7 +13091,6 @@ function linkReferencePeek() {
   return "[";
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-bullet.js
 function checkBullet(state) {
   const marker = state.options.bullet || "*";
   if (marker !== "*" && marker !== "+" && marker !== "-") {
@@ -13573,7 +13101,6 @@ function checkBullet(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-bullet-other.js
 function checkBulletOther(state) {
   const bullet = checkBullet(state);
   const bulletOther = state.options.bulletOther;
@@ -13593,7 +13120,6 @@ function checkBulletOther(state) {
   return bulletOther;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-bullet-ordered.js
 function checkBulletOrdered(state) {
   const marker = state.options.bulletOrdered || ".";
   if (marker !== "." && marker !== ")") {
@@ -13604,7 +13130,6 @@ function checkBulletOrdered(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-rule.js
 function checkRule(state) {
   const marker = state.options.rule || "*";
   if (marker !== "*" && marker !== "-" && marker !== "_") {
@@ -13615,7 +13140,6 @@ function checkRule(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/list.js
 function list(node2, parent, state, info) {
   const exit3 = state.enter("list");
   const bulletCurrent = state.bulletCurrent;
@@ -13625,10 +13149,9 @@ function list(node2, parent, state, info) {
   if (!node2.ordered) {
     const firstListItem = node2.children ? node2.children[0] : void 0;
     if (
-      // Bullet could be used as a thematic break marker:
-      (bullet === "*" || bullet === "-") && // Empty first list item:
-      firstListItem && (!firstListItem.children || !firstListItem.children[0]) && // Directly in two other list items:
-      state.stack[state.stack.length - 1] === "list" && state.stack[state.stack.length - 2] === "listItem" && state.stack[state.stack.length - 3] === "list" && state.stack[state.stack.length - 4] === "listItem" && // That are each the first child.
+      (bullet === "*" || bullet === "-") &&
+      firstListItem && (!firstListItem.children || !firstListItem.children[0]) &&
+      state.stack[state.stack.length - 1] === "list" && state.stack[state.stack.length - 2] === "listItem" && state.stack[state.stack.length - 3] === "list" && state.stack[state.stack.length - 4] === "listItem" &&
       state.indexStack[state.indexStack.length - 1] === 0 && state.indexStack[state.indexStack.length - 2] === 0 && state.indexStack[state.indexStack.length - 3] === 0
     ) {
       useDifferentMarker = true;
@@ -13655,7 +13178,6 @@ function list(node2, parent, state, info) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-list-item-indent.js
 function checkListItemIndent(state) {
   const style = state.options.listItemIndent || "one";
   if (style !== "tab" && style !== "one" && style !== "mixed") {
@@ -13666,7 +13188,6 @@ function checkListItemIndent(state) {
   return style;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/list-item.js
 function listItem(node2, parent, state, info) {
   const listItemIndent = checkListItemIndent(state);
   let bullet = state.bulletCurrent || checkBullet(state);
@@ -13695,7 +13216,6 @@ function listItem(node2, parent, state, info) {
   }
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/paragraph.js
 function paragraph(node2, _, state, info) {
   const exit3 = state.enter("paragraph");
   const subexit = state.enter("phrasing");
@@ -13705,35 +13225,27 @@ function paragraph(node2, _, state, info) {
   return value;
 }
 
-// node_modules/mdast-util-phrasing/lib/index.js
 var phrasing = (
-  /** @type {(node?: unknown) => node is Exclude<PhrasingContent, Html>} */
   convert([
     "break",
     "delete",
     "emphasis",
-    // To do: next major: removed since footnotes were added to GFM.
     "footnote",
     "footnoteReference",
     "image",
     "imageReference",
     "inlineCode",
-    // Enabled by `mdast-util-math`:
     "inlineMath",
     "link",
     "linkReference",
-    // Enabled by `mdast-util-mdx`:
     "mdxJsxTextElement",
-    // Enabled by `mdast-util-mdx`:
     "mdxTextExpression",
     "strong",
     "text",
-    // Enabled by `mdast-util-directive`:
     "textDirective"
   ])
 );
 
-// node_modules/mdast-util-to-markdown/lib/handle/root.js
 function root(node2, _, state, info) {
   const hasPhrasing = node2.children.some(function(d) {
     return phrasing(d);
@@ -13742,7 +13254,6 @@ function root(node2, _, state, info) {
   return container.call(state, node2, info);
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-strong.js
 function checkStrong(state) {
   const marker = state.options.strong || "*";
   if (marker !== "*" && marker !== "_") {
@@ -13753,7 +13264,6 @@ function checkStrong(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/strong.js
 strong.peek = strongPeek;
 function strong(node2, _, state, info) {
   const marker = checkStrong(state);
@@ -13793,12 +13303,10 @@ function strongPeek(_, _1, state) {
   return state.options.strong || "*";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/text.js
 function text2(node2, _, state, info) {
   return state.safe(node2.value, info);
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-rule-repetition.js
 function checkRuleRepetition(state) {
   const repetition = state.options.ruleRepetition || 3;
   if (repetition < 3) {
@@ -13809,13 +13317,11 @@ function checkRuleRepetition(state) {
   return repetition;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/thematic-break.js
 function thematicBreak(_, _1, state) {
   const value = (checkRule(state) + (state.options.ruleSpaces ? " " : "")).repeat(checkRuleRepetition(state));
   return state.options.ruleSpaces ? value.slice(0, -1) : value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/index.js
 var handle = {
   blockquote,
   break: hardBreak,
@@ -13839,7 +13345,6 @@ var handle = {
   thematicBreak
 };
 
-// node_modules/character-entities/index.js
 var characterEntities = {
   AElig: "\xC6",
   AMP: "&",
@@ -15968,23 +15473,19 @@ var characterEntities = {
   zwnj: "\u200C"
 };
 
-// node_modules/decode-named-character-reference/index.js
 var own = {}.hasOwnProperty;
 function decodeNamedCharacterReference(value) {
   return own.call(characterEntities, value) ? characterEntities[value] : false;
 }
 
-// node_modules/micromark-util-decode-numeric-character-reference/index.js
 function decodeNumericCharacterReference(value, base7) {
   const code3 = Number.parseInt(value, base7);
   if (
-    // C0 except for HT, LF, FF, CR, space.
-    code3 < 9 || code3 === 11 || code3 > 13 && code3 < 32 || // Control character (DEL) of C0, and C1 controls.
-    code3 > 126 && code3 < 160 || // Lone high surrogates and low surrogates.
-    code3 > 55295 && code3 < 57344 || // Noncharacters.
-    code3 > 64975 && code3 < 65008 || /* eslint-disable no-bitwise */
-    (code3 & 65535) === 65535 || (code3 & 65535) === 65534 || /* eslint-enable no-bitwise */
-    // Out of range
+    code3 < 9 || code3 === 11 || code3 > 13 && code3 < 32 ||
+    code3 > 126 && code3 < 160 ||
+    code3 > 55295 && code3 < 57344 ||
+    code3 > 64975 && code3 < 65008 ||
+    (code3 & 65535) === 65535 || (code3 & 65535) === 65534 ||
     code3 > 1114111
   ) {
     return "\uFFFD";
@@ -15992,7 +15493,6 @@ function decodeNumericCharacterReference(value, base7) {
   return String.fromCodePoint(code3);
 }
 
-// node_modules/micromark-util-decode-string/index.js
 var characterEscapeOrReference = /\\([!-/:-@[-`{-~])|&(#(?:\d{1,7}|x[\da-f]{1,6})|[\da-z]{1,31});/gi;
 function decodeString(value) {
   return value.replace(characterEscapeOrReference, decode2);
@@ -16010,7 +15510,6 @@ function decode2($0, $1, $2) {
   return decodeNamedCharacterReference($2) || $0;
 }
 
-// node_modules/mdast-util-gfm-table/lib/index.js
 function gfmTableFromMarkdown() {
   return {
     enter: {
@@ -16079,19 +15578,9 @@ function gfmTableToMarkdown(options) {
     unsafe: [
       { character: "\r", inConstruct: "tableCell" },
       { character: "\n", inConstruct: "tableCell" },
-      // A pipe, when followed by a tab or space (padding), or a dash or colon
-      // (unpadded delimiter row), could result in a table.
       { atBreak: true, character: "|", after: "[	 :-]" },
-      // A pipe in a cell must be encoded.
       { character: "|", inConstruct: "tableCell" },
-      // A colon must be followed by a dash, in which case it could start a
-      // delimiter row.
       { atBreak: true, character: ":", after: "-" },
-      // A delimiter row can also start with a dash, when followed by more
-      // dashes, a colon, or a pipe.
-      // This is a stricter version than the built in check for lists, thematic
-      // breaks, and setex heading underlines though:
-      // <https://github.com/syntax-tree/mdast-util-to-markdown/blob/51a2038/lib/unsafe.js#L57>
       { atBreak: true, character: "-", after: "[:|-]" }
     ],
     handlers: {
@@ -16124,11 +15613,8 @@ function gfmTableToMarkdown(options) {
   function serializeData(matrix, align) {
     return markdownTable(matrix, {
       align,
-      // @ts-expect-error: `markdown-table` types should support `null`.
       alignDelimiters,
-      // @ts-expect-error: `markdown-table` types should support `null`.
       padding,
-      // @ts-expect-error: `markdown-table` types should support `null`.
       stringLength
     });
   }
@@ -16163,7 +15649,6 @@ function gfmTableToMarkdown(options) {
   }
 }
 
-// node_modules/mdast-util-gfm-task-list-item/lib/index.js
 function gfmTaskListItemFromMarkdown() {
   return {
     exit: {
@@ -16236,7 +15721,6 @@ function listItemWithTaskListItem(node2, parent, state, info) {
   }
 }
 
-// node_modules/mdast-util-gfm/lib/index.js
 function gfmFromMarkdown() {
   return [
     gfmAutolinkLiteralFromMarkdown(),
@@ -16258,7 +15742,6 @@ function gfmToMarkdown(options) {
   };
 }
 
-// node_modules/micromark-util-chunked/index.js
 function splice(list3, start, remove, items) {
   const end = list3.length;
   let chunkStart = 0;
@@ -16292,7 +15775,6 @@ function push(list3, items) {
   return items;
 }
 
-// node_modules/micromark-util-combine-extensions/index.js
 var hasOwnProperty = {}.hasOwnProperty;
 function combineExtensions(extensions) {
   const all2 = {};
@@ -16314,7 +15796,6 @@ function syntaxExtension(all2, extension2) {
         if (!hasOwnProperty.call(left, code3)) left[code3] = [];
         const value = right[code3];
         constructs(
-          // @ts-expect-error Looks like a list.
           left[code3],
           Array.isArray(value) ? value : value ? [value] : []
         );
@@ -16332,7 +15813,6 @@ function constructs(existing, list3) {
   splice(existing, 0, 0, before);
 }
 
-// node_modules/micromark-extension-gfm-autolink-literal/lib/syntax.js
 var wwwPrefix = {
   tokenize: tokenizeWwwPrefix,
   partial: true
@@ -16603,8 +16083,7 @@ function tokenizeTrail(effects, ok3, nok) {
       return trailBracketAfter;
     }
     if (
-      // `<` is an end.
-      code3 === 60 || // So is whitespace.
+      code3 === 60 ||
       code3 === null || markdownLineEndingOrSpace(code3) || unicodeWhitespace(code3)
     ) {
       return ok3(code3);
@@ -16674,7 +16153,6 @@ function previousUnbalanced(events) {
   return result;
 }
 
-// node_modules/micromark-util-resolve-all/index.js
 function resolveAll(constructs2, events, context) {
   const called = [];
   let index2 = -1;
@@ -16688,7 +16166,6 @@ function resolveAll(constructs2, events, context) {
   return events;
 }
 
-// node_modules/micromark-core-commonmark/lib/attention.js
 var attention = {
   name: "attention",
   resolveAll: resolveAllAttention,
@@ -16708,7 +16185,7 @@ function resolveAllAttention(events, context) {
     if (events[index2][0] === "enter" && events[index2][1].type === "attentionSequence" && events[index2][1]._close) {
       open = index2;
       while (open--) {
-        if (events[open][0] === "exit" && events[open][1].type === "attentionSequence" && events[open][1]._open && // If the markers are the same:
+        if (events[open][0] === "exit" && events[open][1].type === "attentionSequence" && events[open][1]._open &&
         context.sliceSerialize(events[open][1]).charCodeAt(0) === context.sliceSerialize(events[index2][1]).charCodeAt(0)) {
           if ((events[open][1]._close || events[index2][1]._open) && (events[index2][1].end.offset - events[index2][1].start.offset) % 3 && !((events[open][1].end.offset - events[open][1].start.offset + events[index2][1].end.offset - events[index2][1].start.offset) % 3)) {
             continue;
@@ -16819,7 +16296,6 @@ function movePoint(point3, offset) {
   point3._bufferIndex += offset;
 }
 
-// node_modules/micromark-core-commonmark/lib/autolink.js
 var autolink = {
   name: "autolink",
   tokenize: tokenizeAutolink
@@ -16920,7 +16396,6 @@ function tokenizeAutolink(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-factory-space/index.js
 function factorySpace(effects, ok3, type, max) {
   const limit = max ? max - 1 : Number.POSITIVE_INFINITY;
   let size = 0;
@@ -16942,7 +16417,6 @@ function factorySpace(effects, ok3, type, max) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/blank-line.js
 var blankLine = {
   partial: true,
   tokenize: tokenizeBlankLine
@@ -16957,7 +16431,6 @@ function tokenizeBlankLine(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/block-quote.js
 var blockQuote = {
   continuation: {
     tokenize: tokenizeBlockQuoteContinuation
@@ -17015,7 +16488,6 @@ function exit2(effects) {
   effects.exit("blockQuote");
 }
 
-// node_modules/micromark-core-commonmark/lib/character-escape.js
 var characterEscape = {
   name: "characterEscape",
   tokenize: tokenizeCharacterEscape
@@ -17041,7 +16513,6 @@ function tokenizeCharacterEscape(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/character-reference.js
 var characterReference = {
   name: "characterReference",
   tokenize: tokenizeCharacterReference
@@ -17106,7 +16577,6 @@ function tokenizeCharacterReference(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/code-fenced.js
 var nonLazyContinuation = {
   partial: true,
   tokenize: tokenizeNonLazyContinuation
@@ -17289,7 +16759,6 @@ function tokenizeNonLazyContinuation(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/code-indented.js
 var codeIndented = {
   name: "codeIndented",
   tokenize: tokenizeCodeIndented
@@ -17353,7 +16822,6 @@ function tokenizeFurtherStart(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/code-text.js
 var codeText = {
   name: "codeText",
   previous: previous2,
@@ -17468,27 +16936,11 @@ function tokenizeCodeText(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-util-subtokenize/lib/splice-buffer.js
 var SpliceBuffer = class {
-  /**
-   * @param {ReadonlyArray<T> | null | undefined} [initial]
-   *   Initial items (optional).
-   * @returns
-   *   Splice buffer.
-   */
   constructor(initial) {
     this.left = initial ? [...initial] : [];
     this.right = [];
   }
-  /**
-   * Array access;
-   * does not move the cursor.
-   *
-   * @param {number} index
-   *   Index.
-   * @return {T}
-   *   Item.
-   */
   get(index2) {
     if (index2 < 0 || index2 >= this.left.length + this.right.length) {
       throw new RangeError("Cannot access index `" + index2 + "` in a splice buffer of size `" + (this.left.length + this.right.length) + "`");
@@ -17496,35 +16948,13 @@ var SpliceBuffer = class {
     if (index2 < this.left.length) return this.left[index2];
     return this.right[this.right.length - index2 + this.left.length - 1];
   }
-  /**
-   * The length of the splice buffer, one greater than the largest index in the
-   * array.
-   */
   get length() {
     return this.left.length + this.right.length;
   }
-  /**
-   * Remove and return `list[0]`;
-   * moves the cursor to `0`.
-   *
-   * @returns {T | undefined}
-   *   Item, optional.
-   */
   shift() {
     this.setCursor(0);
     return this.right.pop();
   }
-  /**
-   * Slice the buffer to get an array;
-   * does not move the cursor.
-   *
-   * @param {number} start
-   *   Start.
-   * @param {number | null | undefined} [end]
-   *   End (optional).
-   * @returns {Array<T>}
-   *   Array of items.
-   */
   slice(start, end) {
     const stop = end === null || end === void 0 ? Number.POSITIVE_INFINITY : end;
     if (stop < this.left.length) {
@@ -17535,26 +16965,6 @@ var SpliceBuffer = class {
     }
     return this.left.slice(start).concat(this.right.slice(this.right.length - stop + this.left.length).reverse());
   }
-  /**
-   * Mimics the behavior of Array.prototype.splice() except for the change of
-   * interface necessary to avoid segfaults when patching in very large arrays.
-   *
-   * This operation moves cursor is moved to `start` and results in the cursor
-   * placed after any inserted items.
-   *
-   * @param {number} start
-   *   Start;
-   *   zero-based index at which to start changing the array;
-   *   negative numbers count backwards from the end of the array and values
-   *   that are out-of bounds are clamped to the appropriate end of the array.
-   * @param {number | null | undefined} [deleteCount=0]
-   *   Delete count (default: `0`);
-   *   maximum number of elements to delete, starting from start.
-   * @param {Array<T> | null | undefined} [items=[]]
-   *   Items to include in place of the deleted items (default: `[]`).
-   * @return {Array<T>}
-   *   Any removed items.
-   */
   splice(start, deleteCount, items) {
     const count = deleteCount || 0;
     this.setCursor(Math.trunc(start));
@@ -17562,82 +16972,26 @@ var SpliceBuffer = class {
     if (items) chunkedPush(this.left, items);
     return removed.reverse();
   }
-  /**
-   * Remove and return the highest-numbered item in the array, so
-   * `list[list.length - 1]`;
-   * Moves the cursor to `length`.
-   *
-   * @returns {T | undefined}
-   *   Item, optional.
-   */
   pop() {
     this.setCursor(Number.POSITIVE_INFINITY);
     return this.left.pop();
   }
-  /**
-   * Inserts a single item to the high-numbered side of the array;
-   * moves the cursor to `length`.
-   *
-   * @param {T} item
-   *   Item.
-   * @returns {undefined}
-   *   Nothing.
-   */
   push(item) {
     this.setCursor(Number.POSITIVE_INFINITY);
     this.left.push(item);
   }
-  /**
-   * Inserts many items to the high-numbered side of the array.
-   * Moves the cursor to `length`.
-   *
-   * @param {Array<T>} items
-   *   Items.
-   * @returns {undefined}
-   *   Nothing.
-   */
   pushMany(items) {
     this.setCursor(Number.POSITIVE_INFINITY);
     chunkedPush(this.left, items);
   }
-  /**
-   * Inserts a single item to the low-numbered side of the array;
-   * Moves the cursor to `0`.
-   *
-   * @param {T} item
-   *   Item.
-   * @returns {undefined}
-   *   Nothing.
-   */
   unshift(item) {
     this.setCursor(0);
     this.right.push(item);
   }
-  /**
-   * Inserts many items to the low-numbered side of the array;
-   * moves the cursor to `0`.
-   *
-   * @param {Array<T>} items
-   *   Items.
-   * @returns {undefined}
-   *   Nothing.
-   */
   unshiftMany(items) {
     this.setCursor(0);
     chunkedPush(this.right, items.reverse());
   }
-  /**
-   * Move the cursor to a specific position in the array. Requires
-   * time proportional to the distance moved.
-   *
-   * If `n < 0`, the cursor will end up at the beginning.
-   * If `n > length`, the cursor will end up at the end.
-   *
-   * @param {number} n
-   *   Position.
-   * @return {undefined}
-   *   Nothing.
-   */
   setCursor(n) {
     if (n === this.left.length || n > this.left.length && this.right.length === 0 || n < 0 && this.left.length === 0) return;
     if (n < this.left.length) {
@@ -17661,7 +17015,6 @@ function chunkedPush(list3, right) {
   }
 }
 
-// node_modules/micromark-util-subtokenize/index.js
 function subtokenize(eventsArray) {
   const jumps = {};
   let index2 = -1;
@@ -17781,7 +17134,6 @@ function subcontent(events, eventIndex) {
   current = token;
   while (++index2 < childEvents.length) {
     if (
-      // Find a void token that includes a break.
       childEvents[index2][0] === "exit" && childEvents[index2 - 1][0] === "enter" && childEvents[index2][1].type === childEvents[index2 - 1][1].type && childEvents[index2][1].start.line !== childEvents[index2][1].end.line
     ) {
       start = index2 + 1;
@@ -17814,7 +17166,6 @@ function subcontent(events, eventIndex) {
   return gaps;
 }
 
-// node_modules/micromark-core-commonmark/lib/content.js
 var content = {
   resolve: resolveContent,
   tokenize: tokenizeContent
@@ -17885,7 +17236,6 @@ function tokenizeContinuation(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-factory-destination/index.js
 function factoryDestination(effects, ok3, nok, type, literalType, literalMarkerType, rawType, stringType, max) {
   const limit = max || Number.POSITIVE_INFINITY;
   let balance = 0;
@@ -17977,7 +17327,6 @@ function factoryDestination(effects, ok3, nok, type, literalType, literalMarkerT
   }
 }
 
-// node_modules/micromark-factory-label/index.js
 function factoryLabel(effects, ok3, nok, type, markerType, stringType) {
   const self = this;
   let size = 0;
@@ -17992,11 +17341,7 @@ function factoryLabel(effects, ok3, nok, type, markerType, stringType) {
     return atBreak;
   }
   function atBreak(code3) {
-    if (size > 999 || code3 === null || code3 === 91 || code3 === 93 && !seen || // To do: remove in the future once we’ve switched from
-    // `micromark-extension-footnote` to `micromark-extension-gfm-footnote`,
-    // which doesn’t need this.
-    // Hidden footnotes hook.
-    /* c8 ignore next 3 */
+    if (size > 999 || code3 === null || code3 === 91 || code3 === 93 && !seen ||
     code3 === 94 && !size && "_hiddenFootnoteSupport" in self.parser.constructs) {
       return nok(code3);
     }
@@ -18038,7 +17383,6 @@ function factoryLabel(effects, ok3, nok, type, markerType, stringType) {
   }
 }
 
-// node_modules/micromark-factory-title/index.js
 function factoryTitle(effects, ok3, nok, type, markerType, stringType) {
   let marker;
   return start;
@@ -18100,7 +17444,6 @@ function factoryTitle(effects, ok3, nok, type, markerType, stringType) {
   }
 }
 
-// node_modules/micromark-factory-whitespace/index.js
 function factoryWhitespace(effects, ok3) {
   let seen;
   return start;
@@ -18119,7 +17462,6 @@ function factoryWhitespace(effects, ok3) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/definition.js
 var definition2 = {
   name: "definition",
   tokenize: tokenizeDefinition
@@ -18141,7 +17483,6 @@ function tokenizeDefinition(effects, ok3, nok) {
       self,
       effects,
       labelAfter,
-      // Note: we don’t need to reset the way `markdown-rs` does.
       nok,
       "definitionLabel",
       "definitionLabelMarker",
@@ -18165,7 +17506,6 @@ function tokenizeDefinition(effects, ok3, nok) {
     return factoryDestination(
       effects,
       destinationAfter,
-      // Note: we don’t need to reset the way `markdown-rs` does.
       nok,
       "definitionDestination",
       "definitionDestinationLiteral",
@@ -18205,7 +17545,6 @@ function tokenizeTitleBefore(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/hard-break-escape.js
 var hardBreakEscape = {
   name: "hardBreakEscape",
   tokenize: tokenizeHardBreakEscape
@@ -18226,7 +17565,6 @@ function tokenizeHardBreakEscape(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/heading-atx.js
 var headingAtx = {
   name: "headingAtx",
   resolve: resolveHeadingAtx,
@@ -18317,7 +17655,6 @@ function tokenizeHeadingAtx(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-util-html-tag-name/index.js
 var htmlBlockNames = [
   "address",
   "article",
@@ -18384,7 +17721,6 @@ var htmlBlockNames = [
 ];
 var htmlRawNames = ["pre", "script", "style", "textarea"];
 
-// node_modules/micromark-core-commonmark/lib/html-flow.js
 var htmlFlow = {
   concrete: true,
   name: "htmlFlow",
@@ -18763,7 +18099,6 @@ function tokenizeBlankLineBefore(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/html-text.js
 var htmlText = {
   name: "htmlText",
   tokenize: tokenizeHtmlText
@@ -19069,7 +18404,6 @@ function tokenizeHtmlText(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/label-end.js
 var labelEnd = {
   name: "labelEnd",
   resolveAll: resolveAllLabelEnd,
@@ -19295,7 +18629,6 @@ function tokenizeReferenceCollapsed(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/label-start-image.js
 var labelStartImage = {
   name: "labelStartImage",
   resolveAll: labelEnd.resolveAll,
@@ -19326,7 +18659,6 @@ function tokenizeLabelStartImage(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/label-start-link.js
 var labelStartLink = {
   name: "labelStartLink",
   resolveAll: labelEnd.resolveAll,
@@ -19348,7 +18680,6 @@ function tokenizeLabelStartLink(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/line-ending.js
 var lineEnding = {
   name: "lineEnding",
   tokenize: tokenizeLineEnding
@@ -19363,7 +18694,6 @@ function tokenizeLineEnding(effects, ok3) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/thematic-break.js
 var thematicBreak2 = {
   name: "thematicBreak",
   tokenize: tokenizeThematicBreak
@@ -19402,7 +18732,6 @@ function tokenizeThematicBreak(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/list.js
 var list2 = {
   continuation: {
     tokenize: tokenizeListContinuation
@@ -19464,7 +18793,6 @@ function tokenizeListStart(effects, ok3, nok) {
     self.containerState.marker = self.containerState.marker || code3;
     return effects.check(
       blankLine,
-      // Can’t be empty when interrupting.
       self.interrupt ? nok : onBlank,
       effects.attempt(listItemPrefixWhitespaceConstruct, endOfPrefix, otherPrefix)
     );
@@ -19532,7 +18860,6 @@ function tokenizeListItemPrefixWhitespace(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/setext-underline.js
 var setextUnderline = {
   name: "setextUnderline",
   resolveTo: resolveToSetextUnderline,
@@ -19624,7 +18951,6 @@ function tokenizeSetextUnderline(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-extension-gfm-footnote/lib/syntax.js
 var indent = {
   tokenize: tokenizeIndent2,
   partial: true
@@ -19724,22 +19050,17 @@ function resolveToPotentialGfmFootnoteCall(events, context) {
     end: Object.assign({}, string3.end)
   };
   const replacement = [
-    // Take the `labelImageMarker` (now `data`, the `!`)
     events[index2 + 1],
     events[index2 + 2],
     ["enter", call, context],
-    // The `[`
     events[index2 + 3],
     events[index2 + 4],
-    // The `^`.
     ["enter", marker, context],
     ["exit", marker, context],
-    // Everything in between.
     ["enter", string3, context],
     ["enter", chunk, context],
     ["exit", chunk, context],
     ["exit", string3, context],
-    // The ending (`]`, properly parsed and labelled).
     events[events.length - 2],
     events[events.length - 1],
     ["exit", call, context]
@@ -19771,10 +19092,8 @@ function tokenizeGfmFootnoteCall(effects, ok3, nok) {
   }
   function callData(code3) {
     if (
-      // Too long.
-      size > 999 || // Closing brace with nothing.
-      code3 === 93 && !data || // Space or tab is not supported by GFM for some reason.
-      // `\n` and `[` not being supported makes sense.
+      size > 999 ||
+      code3 === 93 && !data ||
       code3 === null || code3 === 91 || markdownLineEndingOrSpace(code3)
     ) {
       return nok(code3);
@@ -19835,10 +19154,8 @@ function tokenizeDefinitionStart(effects, ok3, nok) {
   }
   function labelInside(code3) {
     if (
-      // Too long.
-      size > 999 || // Closing brace with nothing.
-      code3 === 93 && !data || // Space or tab is not supported by GFM for some reason.
-      // `\n` and `[` not being supported makes sense.
+      size > 999 ||
+      code3 === 93 && !data ||
       code3 === null || code3 === 91 || markdownLineEndingOrSpace(code3)
     ) {
       return nok(code3);
@@ -19899,7 +19216,6 @@ function tokenizeIndent2(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-extension-gfm-strikethrough/lib/syntax.js
 function gfmStrikethrough(options) {
   const options_ = options || {};
   let single = options_.singleTilde;
@@ -19928,7 +19244,7 @@ function gfmStrikethrough(options) {
       if (events[index2][0] === "enter" && events[index2][1].type === "strikethroughSequenceTemporary" && events[index2][1]._close) {
         let open = index2;
         while (open--) {
-          if (events[open][0] === "exit" && events[open][1].type === "strikethroughSequenceTemporary" && events[open][1]._open && // If the sizes are the same:
+          if (events[open][0] === "exit" && events[open][1].type === "strikethroughSequenceTemporary" && events[open][1]._open &&
           events[index2][1].end.offset - events[index2][1].start.offset === events[open][1].end.offset - events[open][1].start.offset) {
             events[index2][1].type = "strikethroughSequence";
             events[open][1].type = "strikethroughSequence";
@@ -19993,43 +19309,13 @@ function gfmStrikethrough(options) {
   }
 }
 
-// node_modules/micromark-extension-gfm-table/lib/edit-map.js
 var EditMap = class {
-  /**
-   * Create a new edit map.
-   */
   constructor() {
     this.map = [];
   }
-  /**
-   * Create an edit: a remove and/or add at a certain place.
-   *
-   * @param {number} index
-   * @param {number} remove
-   * @param {Array<Event>} add
-   * @returns {undefined}
-   */
   add(index2, remove, add) {
     addImplementation(this, index2, remove, add);
   }
-  // To do: add this when moving to `micromark`.
-  // /**
-  //  * Create an edit: but insert `add` before existing additions.
-  //  *
-  //  * @param {number} index
-  //  * @param {number} remove
-  //  * @param {Array<Event>} add
-  //  * @returns {undefined}
-  //  */
-  // addBefore(index, remove, add) {
-  //   addImplementation(this, index, remove, add, true)
-  // }
-  /**
-   * Done, change the events.
-   *
-   * @param {Array<Event>} events
-   * @returns {undefined}
-   */
   consume(events) {
     this.map.sort(function(a, b) {
       return a[0] - b[0];
@@ -20072,7 +19358,6 @@ function addImplementation(editMap, at, remove, add) {
   editMap.map.push([at, remove, add]);
 }
 
-// node_modules/micromark-extension-gfm-table/lib/infer.js
 function gfmTableAlign(events, index2) {
   let inDelimiterRow = false;
   const align = [];
@@ -20099,7 +19384,6 @@ function gfmTableAlign(events, index2) {
   return align;
 }
 
-// node_modules/micromark-extension-gfm-table/lib/syntax.js
 function gfmTable() {
   return {
     flow: {
@@ -20121,7 +19405,7 @@ function tokenizeTable(effects, ok3, nok) {
     let index2 = self.events.length - 1;
     while (index2 > -1) {
       const type = self.events[index2][1].type;
-      if (type === "lineEnding" || // Note: markdown-rs uses `whitespace` instead of `linePrefix`
+      if (type === "lineEnding" ||
       type === "linePrefix") index2--;
       else break;
     }
@@ -20352,7 +19636,6 @@ function resolveTable(events, context) {
         currentTable = {
           type: "table",
           start: Object.assign({}, token.start),
-          // Note: correct end is set later.
           end: Object.assign({}, token.end)
         };
         map3.add(index2, 0, [["enter", currentTable, context]]);
@@ -20366,7 +19649,6 @@ function resolveTable(events, context) {
           currentBody = {
             type: "tableBody",
             start: Object.assign({}, token.start),
-            // Note: correct end is set later.
             end: Object.assign({}, token.end)
           };
           map3.add(index2, 0, [["enter", currentBody, context]]);
@@ -20434,7 +19716,6 @@ function flushCell(map3, context, range, rowKind, rowEnd, previousCell) {
   previousCell = {
     type: groupName,
     start: Object.assign({}, now),
-    // Note: correct end is set later.
     end: Object.assign({}, now)
   };
   map3.add(range[1], 0, [["enter", previousCell, context]]);
@@ -20485,7 +19766,6 @@ function getPoint(events, index2) {
   return event[1][side];
 }
 
-// node_modules/micromark-extension-gfm-task-list-item/lib/syntax.js
 var tasklistCheck = {
   name: "tasklistCheck",
   tokenize: tokenizeTasklistCheck
@@ -20502,9 +19782,7 @@ function tokenizeTasklistCheck(effects, ok3, nok) {
   return open;
   function open(code3) {
     if (
-      // Exit if there’s stuff before.
-      self.previous !== null || // Exit if not in the first content that is the first child of a list
-      // item.
+      self.previous !== null ||
       !self._gfmTasklistFirstContentOfListItem
     ) {
       return nok(code3);
@@ -20559,7 +19837,6 @@ function spaceThenNonSpace(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-extension-gfm/index.js
 function gfm(options) {
   return combineExtensions([
     gfmAutolinkLiteral(),
@@ -20570,11 +19847,9 @@ function gfm(options) {
   ]);
 }
 
-// node_modules/remark-gfm/lib/index.js
 var emptyOptions2 = {};
 function remarkGfm(options) {
   const self = (
-    /** @type {Processor<Root>} */
     this
   );
   const settings = options || emptyOptions2;
@@ -20587,7 +19862,6 @@ function remarkGfm(options) {
   toMarkdownExtensions.push(gfmToMarkdown(settings));
 }
 
-// node_modules/micromark/lib/initialize/content.js
 var content2 = {
   tokenize: initializeContent
 };
@@ -20637,7 +19911,6 @@ function initializeContent(effects) {
   }
 }
 
-// node_modules/micromark/lib/initialize/document.js
 var document = {
   tokenize: initializeDocument
 };
@@ -20766,9 +20039,8 @@ function initializeDocument(effects) {
       let index2 = childFlow.events.length;
       while (index2--) {
         if (
-          // The token starts before the line ending…
-          childFlow.events[index2][1].start.offset < lineStartOffset && // …and either is not ended yet…
-          (!childFlow.events[index2][1].end || // …or ends after it.
+          childFlow.events[index2][1].start.offset < lineStartOffset &&
+          (!childFlow.events[index2][1].end ||
           childFlow.events[index2][1].end.offset > lineStartOffset)
         ) {
           return;
@@ -20819,17 +20091,14 @@ function tokenizeContainer(effects, ok3, nok) {
   return factorySpace(effects, effects.attempt(this.parser.constructs.document, ok3, nok), "linePrefix", this.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4);
 }
 
-// node_modules/micromark/lib/initialize/flow.js
 var flow = {
   tokenize: initializeFlow
 };
 function initializeFlow(effects) {
   const self = this;
   const initial = effects.attempt(
-    // Try to parse a blank line.
     blankLine,
     atBlankEnding,
-    // Try to parse initial flow (essentially, only code).
     effects.attempt(this.parser.constructs.flowInitial, afterConstruct, factorySpace(effects, effects.attempt(this.parser.constructs.flow, afterConstruct, effects.attempt(content, afterConstruct)), "linePrefix"))
   );
   return initial;
@@ -20857,7 +20126,6 @@ function initializeFlow(effects) {
   }
 }
 
-// node_modules/micromark/lib/initialize/text.js
 var resolver = {
   resolveAll: createResolver()
 };
@@ -20996,7 +20264,6 @@ function resolveAllLineSuffixes(events, context) {
   return events;
 }
 
-// node_modules/micromark/lib/constructs.js
 var constructs_exports = {};
 __export(constructs_exports, {
   attentionMarkers: () => attentionMarkers,
@@ -21071,7 +20338,6 @@ var disable = {
   null: []
 };
 
-// node_modules/micromark/lib/create-tokenizer.js
 function createTokenizer(parser, initialize, from) {
   let point3 = {
     _bufferIndex: -1,
@@ -21185,9 +20451,7 @@ function createTokenizer(parser, initialize, from) {
       point3._index++;
     } else {
       point3._bufferIndex++;
-      if (point3._bufferIndex === // Points w/ non-negative `_bufferIndex` reference
-      // strings.
-      /** @type {string} */
+      if (point3._bufferIndex ===
       chunks[point3._index].length) {
         point3._bufferIndex = -1;
         point3._index++;
@@ -21224,12 +20488,9 @@ function createTokenizer(parser, initialize, from) {
       let currentConstruct;
       let info;
       return Array.isArray(constructs2) ? (
-        /* c8 ignore next 1 */
         handleListOfConstructs(constructs2)
       ) : "tokenize" in constructs2 ? (
-        // Looks like a construct.
         handleListOfConstructs([
-          /** @type {Construct} */
           constructs2
         ])
       ) : handleMapOfConstructs(constructs2);
@@ -21239,8 +20500,6 @@ function createTokenizer(parser, initialize, from) {
           const left = code3 !== null && map3[code3];
           const all2 = code3 !== null && map3.null;
           const list3 = [
-            // To do: add more extension tests.
-            /* c8 ignore next 2 */
             ...Array.isArray(left) ? left : left ? [left] : [],
             ...Array.isArray(all2) ? all2 : all2 ? [all2] : []
           ];
@@ -21267,9 +20526,6 @@ function createTokenizer(parser, initialize, from) {
             return nok(code3);
           }
           return construct.tokenize.call(
-            // If we do have fields, create an object w/ `context` as its
-            // prototype.
-            // This allows a “live binding”, which is needed for `interrupt`.
             fields2 ? Object.assign(Object.create(context), fields2) : context,
             effects,
             ok3,
@@ -21394,11 +20650,9 @@ function serializeChunks(chunks, expandTabs) {
   return result.join("");
 }
 
-// node_modules/micromark/lib/parse.js
 function parse(options) {
   const settings = options || {};
   const constructs2 = (
-    /** @type {FullNormalizedExtension} */
     combineExtensions([constructs_exports, ...settings.extensions || []])
   );
   const parser = {
@@ -21420,14 +20674,12 @@ function parse(options) {
   }
 }
 
-// node_modules/micromark/lib/postprocess.js
 function postprocess(events) {
   while (!subtokenize(events)) {
   }
   return events;
 }
 
-// node_modules/micromark/lib/preprocess.js
 var search = /[\0\t\n\r]/g;
 function preprocess() {
   let column = 1;
@@ -21506,7 +20758,6 @@ function preprocess() {
   }
 }
 
-// node_modules/unist-util-stringify-position/lib/index.js
 function stringifyPosition(value) {
   if (!value || typeof value !== "object") {
     return "";
@@ -21532,7 +20783,6 @@ function index(value) {
   return value && typeof value === "number" ? value : 1;
 }
 
-// node_modules/mdast-util-from-markdown/lib/index.js
 var own2 = {}.hasOwnProperty;
 function fromMarkdown(value, encoding, options) {
   if (encoding && typeof encoding === "object") {
@@ -21776,7 +21026,6 @@ function compiler(options) {
             type: "listItem",
             _spread: false,
             start: Object.assign({}, event[1].start),
-            // @ts-expect-error: we’ll add `end` in a second.
             end: void 0
           };
           listItem3 = item;
@@ -21812,7 +21061,6 @@ function compiler(options) {
     this.tokenStack.push([token, errorHandler || void 0]);
     node2.position = {
       start: point2(token.start),
-      // @ts-expect-error: `end` will be patched later.
       end: void 0
     };
   }
@@ -21921,7 +21169,6 @@ function compiler(options) {
       tail = text6();
       tail.position = {
         start: point2(token.start),
-        // @ts-expect-error: we’ll add `end` later.
         end: void 0
       };
       siblings.push(tail);
@@ -22102,7 +21349,6 @@ function compiler(options) {
   function heading2() {
     return {
       type: "heading",
-      // @ts-expect-error `depth` will be set later.
       depth: 0,
       children: []
     };
@@ -22241,7 +21487,6 @@ function defaultOnError(left, right) {
   }
 }
 
-// node_modules/remark-parse/lib/index.js
 function remarkParse(options) {
   const self = this;
   self.parser = parser;
@@ -22249,26 +21494,20 @@ function remarkParse(options) {
     return fromMarkdown(doc2, {
       ...self.data("settings"),
       ...options,
-      // Note: these options are not in the readme.
-      // The goal is for them to be set by plugins on `data` instead of being
-      // passed by users.
       extensions: self.data("micromarkExtensions") || [],
       mdastExtensions: self.data("fromMarkdownExtensions") || []
     });
   }
 }
 
-// node_modules/bail/index.js
 function bail(error) {
   if (error) {
     throw error;
   }
 }
 
-// node_modules/unified/lib/index.js
 var import_extend = __toESM(require_extend(), 1);
 
-// node_modules/is-plain-obj/index.js
 function isPlainObject(value) {
   if (typeof value !== "object" || value === null) {
     return false;
@@ -22277,7 +21516,6 @@ function isPlainObject(value) {
   return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value) && !(Symbol.iterator in value);
 }
 
-// node_modules/trough/lib/index.js
 function trough() {
   const fns = [];
   const pipeline = { run: run2, use };
@@ -22332,7 +21570,6 @@ function wrap(middleware, callback) {
       result = middleware.apply(this, parameters);
     } catch (error) {
       const exception = (
-        /** @type {Error} */
         error
       );
       if (fnExpectsCallback && called) {
@@ -22361,63 +21598,7 @@ function wrap(middleware, callback) {
   }
 }
 
-// node_modules/vfile-message/lib/index.js
 var VFileMessage = class extends Error {
-  /**
-   * Create a message for `reason`.
-   *
-   * > 🪦 **Note**: also has obsolete signatures.
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Options | null | undefined} [options]
-   * @returns
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns
-   *
-   * @overload
-   * @param {string} reason
-   * @param {string | null | undefined} [origin]
-   * @returns
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {string | null | undefined} [origin]
-   * @returns
-   *
-   * @param {Error | VFileMessage | string} causeOrReason
-   *   Reason for message, should use markdown.
-   * @param {Node | NodeLike | Options | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
-   *   Configuration (optional).
-   * @param {string | null | undefined} [origin]
-   *   Place in code where the message originates (example:
-   *   `'my-package:my-rule'` or `'my-rule'`).
-   * @returns
-   *   Instance of `VFileMessage`.
-   */
-  // eslint-disable-next-line complexity
   constructor(causeOrReason, optionsOrParentOrPlace, origin) {
     super();
     if (typeof optionsOrParentOrPlace === "string") {
@@ -22497,26 +21678,20 @@ VFileMessage.prototype.place = void 0;
 VFileMessage.prototype.ruleId = void 0;
 VFileMessage.prototype.source = void 0;
 
-// node_modules/vfile/lib/minpath.js
 import { default as default2 } from "node:path";
 
-// node_modules/vfile/lib/minproc.js
 import { default as default3 } from "node:process";
 
-// node_modules/vfile/lib/minurl.js
 import { fileURLToPath } from "node:url";
 
-// node_modules/vfile/lib/minurl.shared.js
 function isUrl(fileUrlOrPath) {
   return Boolean(
-    fileUrlOrPath !== null && typeof fileUrlOrPath === "object" && "href" in fileUrlOrPath && fileUrlOrPath.href && "protocol" in fileUrlOrPath && fileUrlOrPath.protocol && // @ts-expect-error: indexing is fine.
+    fileUrlOrPath !== null && typeof fileUrlOrPath === "object" && "href" in fileUrlOrPath && fileUrlOrPath.href && "protocol" in fileUrlOrPath && fileUrlOrPath.protocol &&
     fileUrlOrPath.auth === void 0
   );
 }
 
-// node_modules/vfile/lib/index.js
 var order = (
-  /** @type {const} */
   [
     "history",
     "path",
@@ -22527,28 +21702,6 @@ var order = (
   ]
 );
 var VFile = class {
-  /**
-   * Create a new virtual file.
-   *
-   * `options` is treated as:
-   *
-   * *   `string` or `Uint8Array` — `{value: options}`
-   * *   `URL` — `{path: options}`
-   * *   `VFile` — shallow copies its data over to the new file
-   * *   `object` — all fields are shallow copied over to the new file
-   *
-   * Path related fields are set in the following order (least specific to
-   * most specific): `history`, `path`, `basename`, `stem`, `extname`,
-   * `dirname`.
-   *
-   * You cannot set `dirname` or `extname` without setting either `history`,
-   * `path`, `basename`, or `stem` too.
-   *
-   * @param {Compatible | null | undefined} [value]
-   *   File value.
-   * @returns
-   *   New instance.
-   */
   constructor(value) {
     let options;
     if (!value) {
@@ -22582,76 +21735,24 @@ var VFile = class {
       }
     }
   }
-  /**
-   * Get the basename (including extname) (example: `'index.min.js'`).
-   *
-   * @returns {string | undefined}
-   *   Basename.
-   */
   get basename() {
     return typeof this.path === "string" ? default2.basename(this.path) : void 0;
   }
-  /**
-   * Set basename (including extname) (`'index.min.js'`).
-   *
-   * Cannot contain path separators (`'/'` on unix, macOS, and browsers, `'\'`
-   * on windows).
-   * Cannot be nullified (use `file.path = file.dirname` instead).
-   *
-   * @param {string} basename
-   *   Basename.
-   * @returns {undefined}
-   *   Nothing.
-   */
   set basename(basename2) {
     assertNonEmpty(basename2, "basename");
     assertPart(basename2, "basename");
     this.path = default2.join(this.dirname || "", basename2);
   }
-  /**
-   * Get the parent path (example: `'~'`).
-   *
-   * @returns {string | undefined}
-   *   Dirname.
-   */
   get dirname() {
     return typeof this.path === "string" ? default2.dirname(this.path) : void 0;
   }
-  /**
-   * Set the parent path (example: `'~'`).
-   *
-   * Cannot be set if there’s no `path` yet.
-   *
-   * @param {string | undefined} dirname
-   *   Dirname.
-   * @returns {undefined}
-   *   Nothing.
-   */
   set dirname(dirname2) {
     assertPath(this.basename, "dirname");
     this.path = default2.join(dirname2 || "", this.basename);
   }
-  /**
-   * Get the extname (including dot) (example: `'.js'`).
-   *
-   * @returns {string | undefined}
-   *   Extname.
-   */
   get extname() {
     return typeof this.path === "string" ? default2.extname(this.path) : void 0;
   }
-  /**
-   * Set the extname (including dot) (example: `'.js'`).
-   *
-   * Cannot contain path separators (`'/'` on unix, macOS, and browsers, `'\'`
-   * on windows).
-   * Cannot be set if there’s no `path` yet.
-   *
-   * @param {string | undefined} extname
-   *   Extname.
-   * @returns {undefined}
-   *   Nothing.
-   */
   set extname(extname) {
     assertPart(extname, "extname");
     assertPath(this.dirname, "extname");
@@ -22665,27 +21766,9 @@ var VFile = class {
     }
     this.path = default2.join(this.dirname, this.stem + (extname || ""));
   }
-  /**
-   * Get the full path (example: `'~/index.min.js'`).
-   *
-   * @returns {string}
-   *   Path.
-   */
   get path() {
     return this.history[this.history.length - 1];
   }
-  /**
-   * Set the full path (example: `'~/index.min.js'`).
-   *
-   * Cannot be nullified.
-   * You can set a file URL (a `URL` object with a `file:` protocol) which will
-   * be turned into a path with `url.fileURLToPath`.
-   *
-   * @param {URL | string} path
-   *   Path.
-   * @returns {undefined}
-   *   Nothing.
-   */
   set path(path2) {
     if (isUrl(path2)) {
       path2 = fileURLToPath(path2);
@@ -22695,222 +21778,26 @@ var VFile = class {
       this.history.push(path2);
     }
   }
-  /**
-   * Get the stem (basename w/o extname) (example: `'index.min'`).
-   *
-   * @returns {string | undefined}
-   *   Stem.
-   */
   get stem() {
     return typeof this.path === "string" ? default2.basename(this.path, this.extname) : void 0;
   }
-  /**
-   * Set the stem (basename w/o extname) (example: `'index.min'`).
-   *
-   * Cannot contain path separators (`'/'` on unix, macOS, and browsers, `'\'`
-   * on windows).
-   * Cannot be nullified (use `file.path = file.dirname` instead).
-   *
-   * @param {string} stem
-   *   Stem.
-   * @returns {undefined}
-   *   Nothing.
-   */
   set stem(stem) {
     assertNonEmpty(stem, "stem");
     assertPart(stem, "stem");
     this.path = default2.join(this.dirname || "", stem + (this.extname || ""));
   }
-  // Normal prototypal methods.
-  /**
-   * Create a fatal message for `reason` associated with the file.
-   *
-   * The `fatal` field of the message is set to `true` (error; file not usable)
-   * and the `file` field is set to the current file path.
-   * The message is added to the `messages` field on `file`.
-   *
-   * > 🪦 **Note**: also has obsolete signatures.
-   *
-   * @overload
-   * @param {string} reason
-   * @param {MessageOptions | null | undefined} [options]
-   * @returns {never}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns {never}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns {never}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {string | null | undefined} [origin]
-   * @returns {never}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns {never}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns {never}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {string | null | undefined} [origin]
-   * @returns {never}
-   *
-   * @param {Error | VFileMessage | string} causeOrReason
-   *   Reason for message, should use markdown.
-   * @param {Node | NodeLike | MessageOptions | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
-   *   Configuration (optional).
-   * @param {string | null | undefined} [origin]
-   *   Place in code where the message originates (example:
-   *   `'my-package:my-rule'` or `'my-rule'`).
-   * @returns {never}
-   *   Never.
-   * @throws {VFileMessage}
-   *   Message.
-   */
   fail(causeOrReason, optionsOrParentOrPlace, origin) {
     const message = this.message(causeOrReason, optionsOrParentOrPlace, origin);
     message.fatal = true;
     throw message;
   }
-  /**
-   * Create an info message for `reason` associated with the file.
-   *
-   * The `fatal` field of the message is set to `undefined` (info; change
-   * likely not needed) and the `file` field is set to the current file path.
-   * The message is added to the `messages` field on `file`.
-   *
-   * > 🪦 **Note**: also has obsolete signatures.
-   *
-   * @overload
-   * @param {string} reason
-   * @param {MessageOptions | null | undefined} [options]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @param {Error | VFileMessage | string} causeOrReason
-   *   Reason for message, should use markdown.
-   * @param {Node | NodeLike | MessageOptions | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
-   *   Configuration (optional).
-   * @param {string | null | undefined} [origin]
-   *   Place in code where the message originates (example:
-   *   `'my-package:my-rule'` or `'my-rule'`).
-   * @returns {VFileMessage}
-   *   Message.
-   */
   info(causeOrReason, optionsOrParentOrPlace, origin) {
     const message = this.message(causeOrReason, optionsOrParentOrPlace, origin);
     message.fatal = void 0;
     return message;
   }
-  /**
-   * Create a message for `reason` associated with the file.
-   *
-   * The `fatal` field of the message is set to `false` (warning; change may be
-   * needed) and the `file` field is set to the current file path.
-   * The message is added to the `messages` field on `file`.
-   *
-   * > 🪦 **Note**: also has obsolete signatures.
-   *
-   * @overload
-   * @param {string} reason
-   * @param {MessageOptions | null | undefined} [options]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {string} reason
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Node | NodeLike | null | undefined} parent
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {Point | Position | null | undefined} place
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @overload
-   * @param {Error | VFileMessage} cause
-   * @param {string | null | undefined} [origin]
-   * @returns {VFileMessage}
-   *
-   * @param {Error | VFileMessage | string} causeOrReason
-   *   Reason for message, should use markdown.
-   * @param {Node | NodeLike | MessageOptions | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
-   *   Configuration (optional).
-   * @param {string | null | undefined} [origin]
-   *   Place in code where the message originates (example:
-   *   `'my-package:my-rule'` or `'my-rule'`).
-   * @returns {VFileMessage}
-   *   Message.
-   */
   message(causeOrReason, optionsOrParentOrPlace, origin) {
     const message = new VFileMessage(
-      // @ts-expect-error: the overloads are fine.
       causeOrReason,
       optionsOrParentOrPlace,
       origin
@@ -22923,19 +21810,6 @@ var VFile = class {
     this.messages.push(message);
     return message;
   }
-  /**
-   * Serialize the file.
-   *
-   * > **Note**: which encodings are supported depends on the engine.
-   * > For info on Node.js, see:
-   * > <https://nodejs.org/api/util.html#whatwg-supported-encodings>.
-   *
-   * @param {string | null | undefined} [encoding='utf8']
-   *   Character encoding to understand `value` as when it’s a `Uint8Array`
-   *   (default: `'utf-8'`).
-   * @returns {string}
-   *   Serialized file.
-   */
   toString(encoding) {
     if (this.value === void 0) {
       return "";
@@ -22970,24 +21844,11 @@ function isUint8Array(value) {
   );
 }
 
-// node_modules/unified/lib/callable-instance.js
 var CallableInstance = (
-  /**
-   * @type {new <Parameters extends Array<unknown>, Result>(property: string | symbol) => (...parameters: Parameters) => Result}
-   */
-  /** @type {unknown} */
-  /**
-   * @this {Function}
-   * @param {string | symbol} property
-   * @returns {(...parameters: Array<unknown>) => unknown}
-   */
   (function(property) {
     const self = this;
     const constr = self.constructor;
     const proto = (
-      /** @type {Record<string | symbol, Function>} */
-      // Prototypes do exist.
-      // type-coverage:ignore-next-line
       constr.prototype
     );
     const value = proto[property];
@@ -22999,12 +21860,8 @@ var CallableInstance = (
   })
 );
 
-// node_modules/unified/lib/index.js
 var own3 = {}.hasOwnProperty;
 var Processor = class _Processor extends CallableInstance {
-  /**
-   * Create a processor.
-   */
   constructor() {
     super("copy");
     this.Compiler = void 0;
@@ -23017,20 +21874,8 @@ var Processor = class _Processor extends CallableInstance {
     this.parser = void 0;
     this.transformers = trough();
   }
-  /**
-   * Copy a processor.
-   *
-   * @deprecated
-   *   This is a private internal method and should not be used.
-   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
-   *   New *unfrozen* processor ({@linkcode Processor}) that is
-   *   configured to work the same as its ancestor.
-   *   When the descendant processor is configured in the future it does not
-   *   affect the ancestral processor.
-   */
   copy() {
     const destination = (
-      /** @type {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>} */
       new _Processor()
     );
     let index2 = -1;
@@ -23041,65 +21886,6 @@ var Processor = class _Processor extends CallableInstance {
     destination.data((0, import_extend.default)(true, {}, this.namespace));
     return destination;
   }
-  /**
-   * Configure the processor with info available to all plugins.
-   * Information is stored in an object.
-   *
-   * Typically, options can be given to a specific plugin, but sometimes it
-   * makes sense to have information shared with several plugins.
-   * For example, a list of HTML elements that are self-closing, which is
-   * needed during all phases.
-   *
-   * > **Note**: setting information cannot occur on *frozen* processors.
-   * > Call the processor first to create a new unfrozen processor.
-   *
-   * > **Note**: to register custom data in TypeScript, augment the
-   * > {@linkcode Data} interface.
-   *
-   * @example
-   *   This example show how to get and set info:
-   *
-   *   ```js
-   *   import {unified} from 'unified'
-   *
-   *   const processor = unified().data('alpha', 'bravo')
-   *
-   *   processor.data('alpha') // => 'bravo'
-   *
-   *   processor.data() // => {alpha: 'bravo'}
-   *
-   *   processor.data({charlie: 'delta'})
-   *
-   *   processor.data() // => {charlie: 'delta'}
-   *   ```
-   *
-   * @template {keyof Data} Key
-   *
-   * @overload
-   * @returns {Data}
-   *
-   * @overload
-   * @param {Data} dataset
-   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
-   *
-   * @overload
-   * @param {Key} key
-   * @returns {Data[Key]}
-   *
-   * @overload
-   * @param {Key} key
-   * @param {Data[Key]} value
-   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
-   *
-   * @param {Data | Key} [key]
-   *   Key to get or set, or entire dataset to set, or nothing to get the
-   *   entire dataset (optional).
-   * @param {Data[Key]} [value]
-   *   Value to set (optional).
-   * @returns {unknown}
-   *   The current processor when setting, the value at `key` when getting, or
-   *   the entire dataset when getting without key.
-   */
   data(key, value) {
     if (typeof key === "string") {
       if (arguments.length === 2) {
@@ -23116,30 +21902,11 @@ var Processor = class _Processor extends CallableInstance {
     }
     return this.namespace;
   }
-  /**
-   * Freeze a processor.
-   *
-   * Frozen processors are meant to be extended and not to be configured
-   * directly.
-   *
-   * When a processor is frozen it cannot be unfrozen.
-   * New processors working the same way can be created by calling the
-   * processor.
-   *
-   * It’s possible to freeze processors explicitly by calling `.freeze()`.
-   * Processors freeze automatically when `.parse()`, `.run()`, `.runSync()`,
-   * `.stringify()`, `.process()`, or `.processSync()` are called.
-   *
-   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
-   *   The current processor.
-   */
   freeze() {
     if (this.frozen) {
       return this;
     }
     const self = (
-      /** @type {Processor} */
-      /** @type {unknown} */
       this
     );
     while (++this.freezeIndex < this.attachers.length) {
@@ -23159,20 +21926,6 @@ var Processor = class _Processor extends CallableInstance {
     this.freezeIndex = Number.POSITIVE_INFINITY;
     return this;
   }
-  /**
-   * Parse text to a syntax tree.
-   *
-   * > **Note**: `parse` freezes the processor if not already *frozen*.
-   *
-   * > **Note**: `parse` performs the parse phase, not the run phase or other
-   * > phases.
-   *
-   * @param {Compatible | undefined} [file]
-   *   file to parse (optional); typically `string` or `VFile`; any value
-   *   accepted as `x` in `new VFile(x)`.
-   * @returns {ParseTree extends undefined ? Node : ParseTree}
-   *   Syntax tree representing `file`.
-   */
   parse(file) {
     this.freeze();
     const realFile = vfile(file);
@@ -23180,48 +21933,6 @@ var Processor = class _Processor extends CallableInstance {
     assertParser("parse", parser);
     return parser(String(realFile), realFile);
   }
-  /**
-   * Process the given file as configured on the processor.
-   *
-   * > **Note**: `process` freezes the processor if not already *frozen*.
-   *
-   * > **Note**: `process` performs the parse, run, and stringify phases.
-   *
-   * @overload
-   * @param {Compatible | undefined} file
-   * @param {ProcessCallback<VFileWithOutput<CompileResult>>} done
-   * @returns {undefined}
-   *
-   * @overload
-   * @param {Compatible | undefined} [file]
-   * @returns {Promise<VFileWithOutput<CompileResult>>}
-   *
-   * @param {Compatible | undefined} [file]
-   *   File (optional); typically `string` or `VFile`]; any value accepted as
-   *   `x` in `new VFile(x)`.
-   * @param {ProcessCallback<VFileWithOutput<CompileResult>> | undefined} [done]
-   *   Callback (optional).
-   * @returns {Promise<VFile> | undefined}
-   *   Nothing if `done` is given.
-   *   Otherwise a promise, rejected with a fatal error or resolved with the
-   *   processed file.
-   *
-   *   The parsed, transformed, and compiled value is available at
-   *   `file.value` (see note).
-   *
-   *   > **Note**: unified typically compiles by serializing: most
-   *   > compilers return `string` (or `Uint8Array`).
-   *   > Some compilers, such as the one configured with
-   *   > [`rehype-react`][rehype-react], return other values (in this case, a
-   *   > React tree).
-   *   > If you’re using a compiler that doesn’t serialize, expect different
-   *   > result values.
-   *   >
-   *   > To register custom results in TypeScript, add them to
-   *   > {@linkcode CompileResultMap}.
-   *
-   *   [rehype-react]: https://github.com/rehypejs/rehype-react
-   */
   process(file, done) {
     const self = this;
     this.freeze();
@@ -23231,8 +21942,6 @@ var Processor = class _Processor extends CallableInstance {
     function executor(resolve3, reject) {
       const realFile = vfile(file);
       const parseTree = (
-        /** @type {HeadTree extends undefined ? Node : HeadTree} */
-        /** @type {unknown} */
         self.parse(realFile)
       );
       self.run(parseTree, realFile, function(error, tree, file2) {
@@ -23240,8 +21949,6 @@ var Processor = class _Processor extends CallableInstance {
           return realDone(error);
         }
         const compileTree = (
-          /** @type {CompileTree extends undefined ? Node : CompileTree} */
-          /** @type {unknown} */
           tree
         );
         const compileResult = self.stringify(compileTree, file2);
@@ -23252,7 +21959,6 @@ var Processor = class _Processor extends CallableInstance {
         }
         realDone(
           error,
-          /** @type {VFileWithOutput<CompileResult>} */
           file2
         );
       });
@@ -23268,37 +21974,6 @@ var Processor = class _Processor extends CallableInstance {
       }
     }
   }
-  /**
-   * Process the given file as configured on the processor.
-   *
-   * An error is thrown if asynchronous transforms are configured.
-   *
-   * > **Note**: `processSync` freezes the processor if not already *frozen*.
-   *
-   * > **Note**: `processSync` performs the parse, run, and stringify phases.
-   *
-   * @param {Compatible | undefined} [file]
-   *   File (optional); typically `string` or `VFile`; any value accepted as
-   *   `x` in `new VFile(x)`.
-   * @returns {VFileWithOutput<CompileResult>}
-   *   The processed file.
-   *
-   *   The parsed, transformed, and compiled value is available at
-   *   `file.value` (see note).
-   *
-   *   > **Note**: unified typically compiles by serializing: most
-   *   > compilers return `string` (or `Uint8Array`).
-   *   > Some compilers, such as the one configured with
-   *   > [`rehype-react`][rehype-react], return other values (in this case, a
-   *   > React tree).
-   *   > If you’re using a compiler that doesn’t serialize, expect different
-   *   > result values.
-   *   >
-   *   > To register custom results in TypeScript, add them to
-   *   > {@linkcode CompileResultMap}.
-   *
-   *   [rehype-react]: https://github.com/rehypejs/rehype-react
-   */
   processSync(file) {
     let complete = false;
     let result;
@@ -23315,44 +21990,6 @@ var Processor = class _Processor extends CallableInstance {
       result = file2;
     }
   }
-  /**
-   * Run *transformers* on a syntax tree.
-   *
-   * > **Note**: `run` freezes the processor if not already *frozen*.
-   *
-   * > **Note**: `run` performs the run phase, not other phases.
-   *
-   * @overload
-   * @param {HeadTree extends undefined ? Node : HeadTree} tree
-   * @param {RunCallback<TailTree extends undefined ? Node : TailTree>} done
-   * @returns {undefined}
-   *
-   * @overload
-   * @param {HeadTree extends undefined ? Node : HeadTree} tree
-   * @param {Compatible | undefined} file
-   * @param {RunCallback<TailTree extends undefined ? Node : TailTree>} done
-   * @returns {undefined}
-   *
-   * @overload
-   * @param {HeadTree extends undefined ? Node : HeadTree} tree
-   * @param {Compatible | undefined} [file]
-   * @returns {Promise<TailTree extends undefined ? Node : TailTree>}
-   *
-   * @param {HeadTree extends undefined ? Node : HeadTree} tree
-   *   Tree to transform and inspect.
-   * @param {(
-   *   RunCallback<TailTree extends undefined ? Node : TailTree> |
-   *   Compatible
-   * )} [file]
-   *   File associated with `node` (optional); any value accepted as `x` in
-   *   `new VFile(x)`.
-   * @param {RunCallback<TailTree extends undefined ? Node : TailTree>} [done]
-   *   Callback (optional).
-   * @returns {Promise<TailTree extends undefined ? Node : TailTree> | undefined}
-   *   Nothing if `done` is given.
-   *   Otherwise, a promise rejected with a fatal error or resolved with the
-   *   transformed tree.
-   */
   run(tree, file, done) {
     assertNode(tree);
     this.freeze();
@@ -23371,7 +22008,6 @@ var Processor = class _Processor extends CallableInstance {
       transformers.run(tree, realFile, realDone);
       function realDone(error, outputTree, file2) {
         const resultingTree = (
-          /** @type {TailTree extends undefined ? Node : TailTree} */
           outputTree || tree
         );
         if (error) {
@@ -23385,23 +22021,6 @@ var Processor = class _Processor extends CallableInstance {
       }
     }
   }
-  /**
-   * Run *transformers* on a syntax tree.
-   *
-   * An error is thrown if asynchronous transforms are configured.
-   *
-   * > **Note**: `runSync` freezes the processor if not already *frozen*.
-   *
-   * > **Note**: `runSync` performs the run phase, not other phases.
-   *
-   * @param {HeadTree extends undefined ? Node : HeadTree} tree
-   *   Tree to transform and inspect.
-   * @param {Compatible | undefined} [file]
-   *   File associated with `node` (optional); any value accepted as `x` in
-   *   `new VFile(x)`.
-   * @returns {TailTree extends undefined ? Node : TailTree}
-   *   Transformed tree.
-   */
   runSync(tree, file) {
     let complete = false;
     let result;
@@ -23415,35 +22034,6 @@ var Processor = class _Processor extends CallableInstance {
       complete = true;
     }
   }
-  /**
-   * Compile a syntax tree.
-   *
-   * > **Note**: `stringify` freezes the processor if not already *frozen*.
-   *
-   * > **Note**: `stringify` performs the stringify phase, not the run phase
-   * > or other phases.
-   *
-   * @param {CompileTree extends undefined ? Node : CompileTree} tree
-   *   Tree to compile.
-   * @param {Compatible | undefined} [file]
-   *   File associated with `node` (optional); any value accepted as `x` in
-   *   `new VFile(x)`.
-   * @returns {CompileResult extends undefined ? Value : CompileResult}
-   *   Textual representation of the tree (see note).
-   *
-   *   > **Note**: unified typically compiles by serializing: most compilers
-   *   > return `string` (or `Uint8Array`).
-   *   > Some compilers, such as the one configured with
-   *   > [`rehype-react`][rehype-react], return other values (in this case, a
-   *   > React tree).
-   *   > If you’re using a compiler that doesn’t serialize, expect different
-   *   > result values.
-   *   >
-   *   > To register custom results in TypeScript, add them to
-   *   > {@linkcode CompileResultMap}.
-   *
-   *   [rehype-react]: https://github.com/rehypejs/rehype-react
-   */
   stringify(tree, file) {
     this.freeze();
     const realFile = vfile(file);
@@ -23452,63 +22042,6 @@ var Processor = class _Processor extends CallableInstance {
     assertNode(tree);
     return compiler2(tree, realFile);
   }
-  /**
-   * Configure the processor to use a plugin, a list of usable values, or a
-   * preset.
-   *
-   * If the processor is already using a plugin, the previous plugin
-   * configuration is changed based on the options that are passed in.
-   * In other words, the plugin is not added a second time.
-   *
-   * > **Note**: `use` cannot be called on *frozen* processors.
-   * > Call the processor first to create a new unfrozen processor.
-   *
-   * @example
-   *   There are many ways to pass plugins to `.use()`.
-   *   This example gives an overview:
-   *
-   *   ```js
-   *   import {unified} from 'unified'
-   *
-   *   unified()
-   *     // Plugin with options:
-   *     .use(pluginA, {x: true, y: true})
-   *     // Passing the same plugin again merges configuration (to `{x: true, y: false, z: true}`):
-   *     .use(pluginA, {y: false, z: true})
-   *     // Plugins:
-   *     .use([pluginB, pluginC])
-   *     // Two plugins, the second with options:
-   *     .use([pluginD, [pluginE, {}]])
-   *     // Preset with plugins and settings:
-   *     .use({plugins: [pluginF, [pluginG, {}]], settings: {position: false}})
-   *     // Settings only:
-   *     .use({settings: {position: false}})
-   *   ```
-   *
-   * @template {Array<unknown>} [Parameters=[]]
-   * @template {Node | string | undefined} [Input=undefined]
-   * @template [Output=Input]
-   *
-   * @overload
-   * @param {Preset | null | undefined} [preset]
-   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
-   *
-   * @overload
-   * @param {PluggableList} list
-   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
-   *
-   * @overload
-   * @param {Plugin<Parameters, Input, Output>} plugin
-   * @param {...(Parameters | [boolean])} parameters
-   * @returns {UsePlugin<ParseTree, HeadTree, TailTree, CompileTree, CompileResult, Input, Output>}
-   *
-   * @param {PluggableList | Plugin | Preset | null | undefined} value
-   *   Usable value.
-   * @param {...unknown} parameters
-   *   Parameters, when a plugin is given as a usable value.
-   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
-   *   Current processor.
-   */
   use(value, ...parameters) {
     const attachers = this.attachers;
     const namespace = this.namespace;
@@ -23532,7 +22065,6 @@ var Processor = class _Processor extends CallableInstance {
       } else if (typeof value2 === "object") {
         if (Array.isArray(value2)) {
           const [plugin, ...parameters2] = (
-            /** @type {PluginTuple<Array<unknown>>} */
             value2
           );
           addPlugin(plugin, parameters2);
@@ -23635,14 +22167,12 @@ function isUint8Array2(value) {
   );
 }
 
-// domain/guidance-progress.ts
 var CHECKLIST_ITEMS_MAX = 20;
 var CHECKLIST_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 var CHECKLIST_KEY = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 var CHECKLIST_VERSION_MAX = 1e6;
 var EVENT_NAME = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/;
 
-// domain/guidance-segments.ts
 var AUDIENCE_DEPTH_MAX = 3;
 var AUDIENCE_CONDITIONS_MAX = 30;
 var TRAIT_NAME = /^[a-z][a-z0-9_]{0,39}$/;
@@ -23968,7 +22498,6 @@ function parseTraitRule(raw, where) {
   return { ok: true, rule };
 }
 
-// domain/guidance-selector.ts
 var CLICK_SELECTOR_MAX = 200;
 var CLICK_PARTS_MAX = 4;
 var CLICK_SIMPLES_MAX = 6;
@@ -24089,14 +22618,13 @@ function readClickRule(raw) {
   return { ok: true, selectors };
 }
 
-// domain/guidance-checklist.ts
 var ID2 = CHECKLIST_ID;
 var KEY2 = CHECKLIST_KEY;
 var TITLE_MAX2 = 160;
 var VERSION_MAX = CHECKLIST_VERSION_MAX;
 var HIDE_AFTER_DAYS_MAX = 365;
 var DEFAULT_HIDE_AFTER_DAYS = 3;
-var TRAIT_FIELDS = /* @__PURE__ */ new Set([
+var TRAIT_FIELDS = new Set([
   "trait",
   "signed",
   "equals",
@@ -24433,7 +22961,7 @@ function parse2(raw, path2) {
         `The doc has ${bodyItems.length} items in its numbered list but \`checklist.items\` has ${defs.length}. They're matched in order, so they must be the same.`
       );
     } else {
-      const seen = /* @__PURE__ */ new Set();
+      const seen = new Set();
       defs.forEach((def, i) => {
         const n = i + 1;
         if (!isObject2(def) || typeof def.key !== "string" || !KEY2.test(def.key)) {
@@ -24518,7 +23046,6 @@ function parse2(raw, path2) {
   return JSON.stringify(out).length > RECORD_MAX_CHARS ? record({ title, errors: ["It is too large to show as a checklist."] }) : out;
 }
 
-// domain/portal-releases.ts
 var RELEASE_TYPES = [
   "Added",
   "Fixed",
@@ -24573,7 +23100,6 @@ function frontMatter(raw) {
   return { data: out, body };
 }
 
-// domain/docs-rules/guidance.ts
 var ilumd = {
   fixable: false,
   dimension: "guidance",
@@ -24676,7 +23202,6 @@ var CHANGES = RELEASE_TYPES.map((t) => t.toLowerCase());
 var isMapping5 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var badChange = {
   ...release,
-  // A known type in the wrong case already reads (the app lower-cases it), so what's left needs a person to choose.
   fixable: false,
   id: "release/bad-change",
   defaultSeverity: "warn",
@@ -24802,7 +23327,6 @@ var RELEASE_RULES = [
   showToInvalid
 ];
 
-// domain/docs-rules/links.ts
 var base5 = {
   dimension: "links",
   context: "repo",
@@ -24881,8 +23405,6 @@ var internalBroken = {
         out.push({
           file: doc2.path,
           line: l.line,
-          // The matching file isn't named (#762: stored findings mustn't reveal a doc their reader can't open); the
-          // fix below carries the exact path for `ilumd-docs fix`.
           message: guess ? `The link \`${l.href}\` leads to no file, but a file differs from it only in letter case. Match the case exactly (GitHub and ilumd are case-sensitive), or run \`ilumd-docs fix\`.` : `The link \`${l.href}\` leads to no file in the repository. Fix the path, or remove the link.`,
           ...to ? {
             fix: [
@@ -25008,7 +23530,6 @@ var LINK_RULES = [
   targetNotSynced
 ];
 
-// domain/docs-rules/spelling.ts
 var DOC_LOCALES = ["en-US", "en-GB", "en-AU"];
 var DEFAULT_DOC_LOCALE = "en-US";
 var LOCALE_NAMES = {
@@ -25109,10 +23630,8 @@ var PAIRS = [
   pair("offense", "offence"),
   pair("offenses", "offences"),
   pair("pretense", "pretence"),
-  // The UK and Australia spell the noun "licence" and the verb "license"; the US spells both "license".
   pair("license", "licence", { nounOnly: true }),
   pair("licenses", "licences", { nounOnly: true }),
-  // Likewise "practice" (noun) and "practise" (verb): only the UK verb is wrong in US docs.
   pair("practice", "practise", { flagUs: false }),
   pair("practiced", "practised", { flagUs: false }),
   pair("practicing", "practising", { flagUs: false }),
@@ -25147,7 +23666,7 @@ var PAIRS = [
   pair("jewelry", "jewellery")
 ];
 function wrongFor(us) {
-  const out = /* @__PURE__ */ new Map();
+  const out = new Map();
   for (const p of PAIRS)
     if (us) {
       if (p.flagGb !== false) out.set(p.gb, { right: p.us, nounOnly: false });
@@ -25160,7 +23679,7 @@ var WRONG_IN_GB = wrongFor(false);
 function wrongSpellings(locale) {
   return locale === "en-US" ? WRONG_IN_US : WRONG_IN_GB;
 }
-var DETERMINERS = /* @__PURE__ */ new Set([
+var DETERMINERS = new Set([
   "a",
   "an",
   "the",
@@ -25180,7 +23699,7 @@ var DETERMINERS = /* @__PURE__ */ new Set([
   "no",
   "any"
 ]);
-var NOUN_NEXT = /* @__PURE__ */ new Set([
+var NOUN_NEXT = new Set([
   "key",
   "keys",
   "file",
@@ -25208,7 +23727,6 @@ var MASKS = [
   /‘[^’\n]*’/g,
   /\*\*[^*\n]+\*\*/g,
   /__[^_\n]+__/g,
-  // Italics: a word shown as a word ("write _colour_, not _color_").
   /(?<![\w*])\*[^*\s][^*\n]*\*(?![\w*])/g,
   /(?<![\w])_[^_\s][^_\n]*_(?![\w])/g,
   /&[a-z]+;|&#\d+;/gi
@@ -25287,7 +23805,6 @@ var spelling = {
           file: doc2.path,
           line: line.line,
           message: `"${r.word}" is ${OTHERS[locale]} spelling, and these docs are in ${LOCALE_NAMES[locale]} (${locale}): write "${r.right}". If they aren't, set \`locale\` in .ilumd-docs.yml.`,
-          // Only where the word is once on the raw line: the fix replaces the first match, which must be this one.
           ...occurrences(rawLine, r.word) === 1 ? {
             fix: [
               {
@@ -25306,7 +23823,6 @@ var spelling = {
 };
 var SPELLING_RULES = [spelling];
 
-// domain/docs-rules/structure.ts
 var EMPTY_WORDS = 30;
 var base6 = {
   fixable: false,
@@ -25458,7 +23974,6 @@ var STRUCTURE_RULES = [
   codeNoLang
 ];
 
-// domain/docs-rules/registry.ts
 var RULES_VERSION = "0.8.0";
 var workspaceStub = (id, docs, dimension) => ({
   id,
@@ -25508,7 +24023,7 @@ function severityOf(rule, config2 = {}) {
   return config2.rules?.[rule.id] ?? rule.defaultSeverity;
 }
 function foldersOf(files2) {
-  const out = /* @__PURE__ */ new Set();
+  const out = new Set();
   for (const f of files2) {
     const parts = f.split("/");
     for (let i = 1; i < parts.length; i++) out.add(parts.slice(0, i).join("/"));
@@ -25520,7 +24035,7 @@ function runRules(input2, config2 = {}) {
 }
 function runRulesDetailed(input2, config2 = {}, options = {}) {
   const run2 = prepareRun(input2, config2);
-  const units = /* @__PURE__ */ new Map();
+  const units = new Map();
   for (const d of run2.docs)
     if (!options.docs || options.docs.has(d.path))
       units.set(d.path, runDocUnit(run2, d));
@@ -25542,11 +24057,10 @@ function prepareRun(input2, config2 = {}) {
     fileSet,
     folderSet: foldersOf(input2.files),
     docByPath: new Map(docs.map((d) => [d.path, d])),
-    today: config2.today ?? (/* @__PURE__ */ new Date()).toISOString().slice(0, 10),
+    today: config2.today ?? ( new Date()).toISOString().slice(0, 10),
     codeOwners: findCodeOwners(fileSet, input2.read),
     freshnessExclude: config2.freshness?.exclude ?? [],
     agentTools: config2.agents?.tools ?? null,
-    // Built on first use, once: a scan cut short by its caps is no index (a name it missed may be in a file it skipped).
     code() {
       if (code3 === void 0) {
         const built = input2.code?.() ?? null;
@@ -25554,8 +24068,6 @@ function prepareRun(input2, config2 = {}) {
       }
       return code3;
     },
-    // #395 — the allowlist is enforced here, whoever supplies the runner: a command a doc names that isn't, exactly, in
-    // the settings' `output.commands` is never run.
     allDocs: input2.docs,
     releaseDeployPaths: config2.release?.deployPaths ?? [],
     locale: config2.locale ?? DEFAULT_DOC_LOCALE,
@@ -25654,9 +24166,8 @@ function assembleRun(run2, docUnit, repoUnit) {
   return { findings: findings2, claims, notChecked: [...run2.notChecked], unsettled };
 }
 
-// domain/docs-rules/config.ts
 var CONFIG_PATH = ".ilumd-docs.yml";
-var LEVELS = /* @__PURE__ */ new Set(["off", "info", "warn", "error"]);
+var LEVELS = new Set(["off", "info", "warn", "error"]);
 var CONFIG_GLOBS_MAX = 200;
 var GLOB_MAX_CHARS = 512;
 var obj2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v) ? v : {};
@@ -25783,7 +24294,6 @@ function outputCommands(data, note2) {
   return out;
 }
 
-// domain/docs-pack/codeowners.ts
 var CODEOWNERS_BEGIN = "# BEGIN ilumd-docs codeowners (generated by `ilumd-docs codeowners --write` from each doc's owner and covers: edit those, not these lines)";
 var CODEOWNERS_END = "# END ilumd-docs codeowners";
 var OWNER = /^(@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\/[A-Za-z0-9._-]+)?|[^\s@]+@[^\s@]+\.[^\s@]+)$/;
@@ -25797,7 +24307,7 @@ function coversToPattern(glob) {
   return `/${g}`;
 }
 function codeOwnersEntries(docs, freshnessExclude) {
-  const byPattern = /* @__PURE__ */ new Map();
+  const byPattern = new Map();
   const skipped2 = [];
   for (const doc2 of [...docs].sort((a, b) => a.path < b.path ? -1 : 1)) {
     const covers = coversOf(doc2);
@@ -25828,14 +24338,13 @@ function codeOwnersEntries(docs, freshnessExclude) {
         });
         continue;
       }
-      const set = byPattern.get(pattern) ?? /* @__PURE__ */ new Set();
+      const set = byPattern.get(pattern) ?? new Set();
       for (const o of owners) set.add(o);
       byPattern.set(pattern, set);
     }
   }
   const entries = [...byPattern].map(([pattern, owners]) => ({
     pattern,
-    // Code unit order, never the locale's: the same bytes on every machine.
     owners: [...owners].sort()
   })).sort((a, b) => comparePatterns(a.pattern, b.pattern));
   return { entries, skipped: skipped2 };
@@ -25906,7 +24415,6 @@ function withCodeOwnersBlock(existing, block) {
   return `${body}${eol}${eol}${blockText}${eol}`;
 }
 
-// domain/docs-pack/github-output.ts
 var ANNOTATIONS_MAX = 10;
 var esc2 = (v) => v.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
 var prop = (v) => esc2(v).replace(/:/g, "%3A").replace(/,/g, "%2C");
@@ -25952,10 +24460,8 @@ function githubSummary(input2) {
   ].join("\n");
 }
 
-// domain/docs-pack/init.ts
 var import_yaml2 = __toESM(require_dist());
 
-// domain/keeper-reasons.ts
 var KEEPER_REJECT_REASONS = [
   "too_small",
   "self_explanatory",
@@ -25980,21 +24486,17 @@ var PERSON_REJECT_CODES = [
   ])
 ];
 
-// domain/keeper-write.ts
 var KEEPER_BRANCH_PREFIX = "ilumd/keeper/";
 var KEEPER_PR_EXPIRY_MS = 30 * 24 * 60 * 6e4;
 
-// domain/keeper-sweep.ts
 var KEEPER_SWEEP_KIND = "sweep";
 var UTF8 = new TextEncoder();
 var KEEPER_VERIFY_INTERVAL_MS = 7 * 24 * 60 * 6e4;
 var SWEEP_BRANCH_PREFIX = `${KEEPER_BRANCH_PREFIX}${KEEPER_SWEEP_KIND}-`;
 
-// domain/keeper-code-pr.ts
 var KEEPER_CODE_PR_KIND = "code_pr";
 var RUN_KIND_PREFIX = `${KEEPER_CODE_PR_KIND}_`;
 
-// domain/pr-check.ts
 var WORKFLOW_MAX_BYTES = 64 * 1024;
 var PR_CHECK_STALE_MS = 15 * 6e4;
 var RUNS_CHECK = /(?:\buses:\s*['"]?(?:ilumd\/docs-check\b|\.\/(?:[^\s'"]+\/)?docs-check-action\b))|(?:\bilumd-docs(?:\.m?[jt]s)?\s+check\b)/;
@@ -26021,7 +24523,6 @@ function workflowRunsDocsCheck(workflows, rootPackageJson) {
   return false;
 }
 
-// domain/docs-pack/ci-templates.generated.ts
 var CI_TEMPLATES = {
   githubPr: "name: Docs check\n\n# ilumd docs check (job 1): checks the docs a pull request changes against the ilumd docs standard, and warns when it\n# changes code a doc's `covers` names without touching that doc. Annotations, one comment edited in place, and the job\n# summary. Only problems not in .ilumd-docs/baseline.json are reported. No AI, nothing leaves the runner except the\n# comment. A pull request from a fork gets the job summary only (its token can't comment).\n# Written by `ilumd-docs init`. If ilumd's GitHub App is connected to this repository, it sees this workflow and stays\n# quiet, so a pull request never gets two comments.\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]\n\npermissions:\n  contents: read\n  pull-requests: write\n\nconcurrency:\n  group: ilumd-docs-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\njobs:\n  docs:\n    name: Docs check\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          # The whole history: the check compares the pull request with its base and reads its commits' trailers.\n          fetch-depth: 0\n          persist-credentials: false\n      - uses: ilumd/docs-check@ILUMD_DOCS_ACTION_REF\n",
   githubWeekly: 'name: Docs check (weekly)\n\n# ilumd docs check (job 2): the whole repository once a week. New problems are kept in ONE issue, edited in place, and\n# the issue closes itself when they are fixed. Only problems not in .ilumd-docs/baseline.json count. No AI.\n# Written by `ilumd-docs init`.\n\non:\n  schedule:\n    - cron: "17 6 * * 1"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n  issues: write\n\nconcurrency:\n  group: ilumd-docs-weekly\n  cancel-in-progress: false\n\njobs:\n  docs:\n    name: Weekly docs check\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - uses: ilumd/docs-check@ILUMD_DOCS_ACTION_REF\n        with:\n          mode: weekly\n',
@@ -26140,7 +24641,6 @@ jobs:
 };
 var GITLAB_TEMPLATE_INTEGRITY = "sha256-xppm3Bjoclq2/VNn1QSqTi3fWnVruDjZgQnxyCuWPeM=";
 
-// domain/docs-pack/claude-hook.ts
 var CLAUDE_HOOK_COMMAND = "npx ilumd-docs check --hook claude";
 var CLAUDE_SETTINGS_PATH = ".claude/settings.json";
 var CLAUDE_HOOK_FINDINGS_MAX = 10;
@@ -26212,7 +24712,6 @@ function claudeSettingsWithHook(existing) {
 `;
 }
 
-// domain/docs-pack/version.ts
 var PACK_VERSION = "0.1.0";
 var ACTION_RELEASE_SHA = null;
 var ACTION_REPO = "ilumd/docs-check";
@@ -26221,7 +24720,6 @@ function actionUses() {
   return ACTION_RELEASE_SHA ? `${ACTION_REPO}@${ACTION_RELEASE_SHA} # v${PACK_VERSION}` : `${ACTION_REPO}@v${PACK_VERSION} # pin to the release's commit SHA`;
 }
 
-// domain/docs-pack/init.ts
 var ACTION_PLACEHOLDER = "ilumd/docs-check@ILUMD_DOCS_ACTION_REF";
 var WORKFLOW_PATHS = {
   pr: ".github/workflows/ilumd-docs.yml",
@@ -26505,7 +25003,6 @@ ${gitlabIncludeLines().join("\n")}`
   return plan;
 }
 
-// domain/docs-pack/reports.ts
 var SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json";
 var SARIF_FINGERPRINT_KEY = "ilumdDocsFingerprint/v1";
 var INFORMATION_URI = "https://github.com/ilumd/ilumd-docs";
@@ -26520,7 +25017,7 @@ function pathUri(path2) {
 }
 function sarifLog(input2) {
   const rules = [];
-  const indexOf = /* @__PURE__ */ new Map();
+  const indexOf = new Map();
   const addRule = (id, docs, level2, dimension) => {
     indexOf.set(id, rules.length);
     rules.push({
@@ -26546,7 +25043,6 @@ function sarifLog(input2) {
         {
           physicalLocation: {
             artifactLocation: { uri: pathUri(f.file), uriBaseId: "%SRCROOT%" },
-            // A finding about the whole file points at its first line: code scanning needs a line to show it on.
             region: { startLine: f.line ?? 1 }
           }
         }
@@ -26568,7 +25064,6 @@ function sarifLog(input2) {
             rules
           }
         },
-        // Code scanning keeps one set of alerts per category: the docs check's own.
         automationDetails: { id: "ilumd-docs/" },
         results,
         properties: { rulesVersion: input2.rulesVersion }
@@ -26582,7 +25077,7 @@ var CQ_SEVERITY = {
   info: "info"
 };
 function codeQualityReport(findings2, fingerprint) {
-  const seen = /* @__PURE__ */ new Map();
+  const seen = new Map();
   return findings2.map((f) => {
     const base7 = fingerprint(f);
     const n = seen.get(base7) ?? 0;
@@ -26597,21 +25092,16 @@ function codeQualityReport(findings2, fingerprint) {
   });
 }
 
-// domain/docs-health/rule-map.ts
 var doc = (dimension) => ({ dimension });
 var crit = (criterion) => ({
   dimension: "agent-ready",
   criterion
 });
 var RULE_SCORING = {
-  // ── Accuracy (#395, Phase 3b.1): the share of checked claims that hold, so each rule's claims count, not docs ──
   "accuracy/*": doc("accuracy"),
-  // #395 (Phase 3b.2) — a tip (plan e.3: info), and info never costs points (f.2). Its claims aren't counted either:
-  // counted, they would only ever add passes, since a tip can't make one wrong.
   "accuracy/ui-label-missing": {
     unscored: "A tip (plan e.3: info): labels are matched loosely against the code's text, so its claims are shown, never scored."
   },
-  // ── Metadata: valid front matter, title, description, doc_type, no legacy fields ──
   "fm/parse-error": doc("metadata"),
   "fm/yaml-alias": doc("metadata"),
   "fm/yaml-tag": doc("metadata"),
@@ -26628,10 +25118,7 @@ var RULE_SCORING = {
   "fm/unknown-ilumd-field": doc("metadata"),
   "fm/retired-field": doc("metadata"),
   "fm/draft-shared": doc("metadata"),
-  // ── Ownership ──
-  // Counts at any level: f.1 defines Ownership as "Share of docs with an owner or a CODEOWNERS match" (decided 8 Nov 2026).
   "fm/owner-missing": { dimension: "ownership", measure: true },
-  // ── Freshness (the review window is worked out from stored dates: score.ts; no code-changed drift, #270) ──
   "fm/last-reviewed-invalid": doc("freshness"),
   "freshness/*": doc("freshness"),
   "covers/too-broad": doc("freshness"),
@@ -26641,7 +25128,6 @@ var RULE_SCORING = {
   "docs/code-changed-without-doc": {
     unscored: "PR only (plan e.4a): it judges a pull request's diff, not the repository, so a sync never reports it."
   },
-  // ── Structure ──
   "fm/title-h1-mismatch": doc("structure"),
   "structure/multiple-h1": doc("structure"),
   "structure/heading-skip": doc("structure"),
@@ -26649,22 +25135,17 @@ var RULE_SCORING = {
   "structure/tutorial-no-result": doc("structure"),
   "structure/empty": doc("structure"),
   "structure/code-no-lang": doc("structure"),
-  // #1246 — a tip by default (info never costs points); a repository that raises it to warn has it count here.
   "style/spelling": doc("structure"),
-  // Also the evidence for "Decisions are recorded": an ADR that doesn't state its decision.
   "structure/adr-sections": {
     dimension: "structure",
     criterion: "decisions-recorded"
   },
-  // ── Links and images ──
   "links/internal-broken": doc("links"),
   "links/anchor-broken": doc("links"),
   "links/image-missing": doc("links"),
   "links/image-alt-missing": doc("links"),
   "links/target-not-synced": doc("links"),
   "links/*": doc("links"),
-  // ── Agent-ready (f.1a), criteria ──
-  // A tip fails its criterion too: f.1a defines each criterion as pass or fail on what these rules check (decided 8 Nov 2026).
   "agents/readme-missing": crit("commands-work"),
   "agents/agents-md-missing": crit("commands-work"),
   "agents/command-not-found": crit("commands-work"),
@@ -26680,7 +25161,6 @@ var RULE_SCORING = {
   "agents/docs-index-stale": crit("docs-reach-agent"),
   "agents/pointer-rules-stale": crit("docs-reach-agent"),
   "llms/*": crit("llms-current"),
-  // ── Guidance health: checklists, help routes, release notes ──
   "ilumd/checklist-error": doc("guidance"),
   "ilumd/checklist-warning": doc("guidance"),
   "ilumd/route-invalid": doc("guidance"),
@@ -26694,7 +25174,6 @@ function scoringOf(ruleId) {
   return slash > 0 ? RULE_SCORING[`${ruleId.slice(0, slash)}/*`] ?? null : null;
 }
 
-// lib/docs-fix/apply.ts
 var import_yaml3 = __toESM(require_dist());
 var BOM2 = "\uFEFF";
 var LINE_BREAK3 = /(\r\n|\r|\n)/;
@@ -26813,7 +25292,7 @@ function applyFixes(raw, ops) {
     const inner = frontmatter === null ? "" : frontmatterText(frontmatter);
     const doc2 = (0, import_yaml3.parseDocument)(inner);
     let touched = false;
-    const changedRoots = /* @__PURE__ */ new Set();
+    const changedRoots = new Set();
     for (const op of fmOps) {
       try {
         const roots = rootsChangedBy(doc2, op);
@@ -26838,9 +25317,7 @@ function applyFixes(raw, ops) {
         doc2.toString({
           lineWidth: 0,
           minContentWidth: 0,
-          // `[a, b]`, never `[ a, b ]`: a moved or new list reads like the ones the file already has.
           flowCollectionPadding: false,
-          // Keep a top-level list's dashes where the file puts them (`key:\n- a`, or indented).
           indentSeq: !/^-[ \t]/m.test(inner)
         })
       ).replace(/\n/g, eol);
@@ -27008,12 +25485,11 @@ function placeCoreKey(doc2, key) {
   items.splice(at, 0, pair2);
 }
 
-// lib/docs-fix/command-runner.ts
 var OUTPUT_TIMEOUT_MS = 3e4;
 var OUTPUT_MAX_BYTES = 1024 * 1024;
 function commandRunner(allowed, exec) {
   const list3 = new Set(allowed.map((c) => c.trim()).filter(Boolean));
-  const seen = /* @__PURE__ */ new Map();
+  const seen = new Map();
   return (cmd) => {
     const c = cmd.trim();
     if (!list3.has(c)) return null;
@@ -27030,13 +25506,12 @@ function commandRunner(allowed, exec) {
   };
 }
 
-// lib/docs-fix/run.ts
 function opTarget(op, finding) {
   return (op.kind === "write-file" || op.kind === "delete-file") && op.path ? op.path : finding.file;
 }
 function planFixes(findings2, read3, rules) {
   const held = [];
-  const byFile = /* @__PURE__ */ new Map();
+  const byFile = new Map();
   for (const f of findings2) {
     if (!f.fix?.length || rules && !rules.has(f.ruleId)) continue;
     if (f.fixHeld) {
@@ -27052,7 +25527,7 @@ function planFixes(findings2, read3, rules) {
     }
   }
   const applied = [];
-  const untouched = /* @__PURE__ */ new Set();
+  const untouched = new Set();
   for (const [file, { ops, findings: list3 }] of byFile) {
     const text6 = read3(file);
     const created = text6 === null && ops.every((o) => o.kind === "write-file");
@@ -27173,7 +25648,6 @@ function lineDiff(before, after, context = 2) {
   return out.join("\n");
 }
 
-// scripts/ilumd-docs.mts
 var USAGE = [
   "Usage: ilumd-docs check [paths\u2026] [--format text|json|github|sarif|codequality] [--changed <base-ref> [--label <name>]\u2026] [--staged] [--off <rule>]\u2026 [--strict] [--run-output]",
   "       ilumd-docs check --hook claude   (a Claude Code PostToolUse hook: the tool call on stdin)",
@@ -27196,7 +25670,7 @@ var COMMANDS = [
   "codeowners"
 ];
 var FORMATS = ["text", "json", "github", "sarif", "codequality"];
-var AGENT_EXPORT_RULES = /* @__PURE__ */ new Set([
+var AGENT_EXPORT_RULES = new Set([
   "agents/docs-index-stale",
   "agents/pointer-rules-stale"
 ]);
@@ -27218,8 +25692,8 @@ var dryRun = false;
 var outFile = null;
 var root2 = null;
 var runOutput = false;
-var onlyRules = /* @__PURE__ */ new Set();
-var offRules = /* @__PURE__ */ new Set();
+var onlyRules = new Set();
+var offRules = new Set();
 var paths = [];
 var labels = [];
 var staged = false;
@@ -27525,13 +25999,12 @@ function changesSince(base7) {
   const fromOf = new Map(
     changedFiles.flatMap((f) => f.from ? [[f.path, f.from]] : [])
   );
-  const patches = /* @__PURE__ */ new Map();
+  const patches = new Map();
   const docsReviewed = git("log", "--format=%B%x00", `${base7}..HEAD`).split("\0").flatMap((m) => docsReviewedTrailers(m));
   return {
     added,
     changed,
     files: changedFiles,
-    // Read only for the files the rule asks about (a covered file, a covered doc): one `git diff` each.
     patch: (path2) => {
       if (!patches.has(path2)) {
         const from = fromOf.get(path2);
@@ -27572,7 +26045,6 @@ var input = buildRepoInput(files, read2, {
       }
     }
   }),
-  // #395 — only with --run-output, and only the settings' own commands (command-runner.ts; the registry checks again).
   ...runOutput ? {
     runCommand: commandRunner(config.output?.commands ?? [], (cmd) => {
       const r = spawnSync(cmd, {
@@ -27585,7 +26057,6 @@ var input = buildRepoInput(files, read2, {
       return { status: r.error ? null : r.status, stdout: r.stdout ?? "" };
     })
   } : {},
-  // #767 — only with --changed: the rules that judge a change (release/missing-for-deploy) need its files.
   ...changes ? { changes } : {}
 });
 if (command === "map") {
@@ -27686,7 +26157,7 @@ async function exitWhenFlushed() {
 }
 function runFix(plan) {
   const out = [];
-  const fixedAll = /* @__PURE__ */ new Set();
+  const fixedAll = new Set();
   let fileCount = 0;
   for (const f of plan.files) {
     if (!f.result.changed && f.notFixed.length === 0) continue;
@@ -27723,7 +26194,7 @@ function runFix(plan) {
       );
     out.push("");
   }
-  const byRule = /* @__PURE__ */ new Map();
+  const byRule = new Map();
   for (const x of fixedAll)
     byRule.set(x.ruleId, (byRule.get(x.ruleId) ?? 0) + 1);
   if (byRule.size > 0) {
@@ -27746,7 +26217,7 @@ if (changes) {
     (f) => ruleById.get(f.ruleId)?.scope !== "doc" || changed.has(f.file)
   );
 }
-var lineCache = /* @__PURE__ */ new Map();
+var lineCache = new Map();
 var lineText = (file, line) => {
   if (!lineCache.has(file))
     lineCache.set(file, read2(file)?.split(/\r\n|\r|\n/) ?? null);
@@ -27930,7 +26401,7 @@ function whyNotChecked(ruleId) {
     return "judges a change: only with --changed <base-ref>, as on a pull request";
   return notCheckedWhy;
 }
-var byRuleClaims = /* @__PURE__ */ new Map();
+var byRuleClaims = new Map();
 var tallyOf = (id) => {
   let t = byRuleClaims.get(id);
   if (!t) byRuleClaims.set(id, t = { checked: 0, wrong: 0, unsettled: 0 });
@@ -27969,8 +26440,6 @@ if (hookFile !== null) {
         baselined,
         skipped,
         ...changeDocs ? { docsForReviewer: changeDocs } : {},
-        // #765 — every path the change adds, changes or removes (a rename's old path too): the Action shows a fork's
-        // pull request only the findings in its own files.
         ...changes ? { changed: changes.changed } : {},
         claims: {
           checked: claimsChecked,
@@ -28021,7 +26490,7 @@ function printGithub() {
   else console.log(summary);
 }
 function printText() {
-  const byFile = /* @__PURE__ */ new Map();
+  const byFile = new Map();
   for (const f of fresh) byFile.set(f.file, [...byFile.get(f.file) ?? [], f]);
   const out = [];
   for (const [file, list3] of byFile) {
@@ -28033,7 +26502,7 @@ function printText() {
     out.push("");
   }
   const count = (s2) => fresh.filter((f) => f.severity === s2).length;
-  const byRule = /* @__PURE__ */ new Map();
+  const byRule = new Map();
   for (const f of fresh) byRule.set(f.ruleId, (byRule.get(f.ruleId) ?? 0) + 1);
   out.push(
     `${fresh.length} ${baseline ? "new " : ""}finding${fresh.length === 1 ? "" : "s"} in ${byFile.size} file${byFile.size === 1 ? "" : "s"} (${count("error")} error, ${count("warn")} warn, ${count("info")} info)${baseline ? `, ${baselined.length} in the baseline` : ""}. Rules ${RULES_VERSION}, ${input.docs.length} docs read${changedRef ? `, doc findings limited to changes since ${changedRef}` : ""}.`
