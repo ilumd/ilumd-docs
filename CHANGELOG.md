@@ -4,7 +4,7 @@ The ilumd docs pack's releases: the `ilumd-docs` CLI, the `ilumd/docs-check` Git
 
 ## [Unreleased]
 
-## [0.1.0] - not yet released
+## [0.1.0] - 2026-12-10
 
 ### Added
 
