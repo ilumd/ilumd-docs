@@ -1,0 +1,53 @@
+name: Release
+
+# Publishes ilumd-docs to npm with provenance when a version tag (v*) is pushed. The tag must match package.json's
+# version. Tags are protected by a ruleset: only an admin can create one, and nobody can move or delete it.
+#
+# This repository is written by the sync from ilumd's source (one commit per release, never edited here), so the
+# built bundle in dist/ is what gets published: no build step, no dependencies installed.
+#
+# Authentication: for now the NPM_TOKEN secret (a granular token with publish rights). After the first publish, the
+# package moves to npm trusted publishing (OIDC): add this repository and workflow as the package's trusted publisher
+# on npmjs.com, remove NODE_AUTH_TOKEN below, and delete the NPM_TOKEN secret and the token itself.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance (and, later, trusted publishing)
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag matches package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The tag $TAG doesn't match package.json's version $version."
+            exit 1
+          fi
+      - name: Smoke-test the bundle
+        run: node dist/ilumd-docs.mjs --version
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

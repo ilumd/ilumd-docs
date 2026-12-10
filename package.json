@@ -1,0 +1,36 @@
+{
+  "name": "ilumd-docs",
+  "version": "0.1.0",
+  "description": "Check a repository's Markdown docs against the ilumd docs standard: front matter, links, claims about the code, and docs a change makes out of date. No AI, no telemetry, works offline.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ilumd-docs": "dist/ilumd-docs.mjs"
+  },
+  "files": [
+    "dist/ilumd-docs.mjs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "docs",
+    "documentation",
+    "markdown",
+    "front-matter",
+    "lint",
+    "ci",
+    "agents-md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilumd/ilumd-docs.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
